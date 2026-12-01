@@ -16,7 +16,7 @@ BASE = "task_based_models_literature_review"
 SRC = os.path.join(HERE, BASE + ".md")
 
 GREEK = {
-    "α": r"\alpha", "β": r"\beta", "γ": r"\gamma", "δ": r"\delta", "ε": r"\varepsilon",
+    "α": r"\alpha", "β": r"\beta", "γ": r"\gamma", "δ": r"\delta", "ζ": r"\zeta", "ε": r"\varepsilon",
     "η": r"\eta", "θ": r"\theta", "ι": r"\iota", "κ": r"\kappa", "λ": r"\lambda",
     "μ": r"\mu", "ν": r"\nu", "π": r"\pi", "ρ": r"\rho", "σ": r"\sigma", "τ": r"\tau",
     "φ": r"\phi", "ϕ": r"\phi", "ψ": r"\psi", "ω": r"\omega", "ϱ": r"\varrho",
@@ -39,6 +39,7 @@ def sub(m):
 def inline_math(line):
     # special symbols first
     line = line.replace("μ̂\\_A", r"$\hat{\mu}_A$").replace("μ̂_A", r"$\hat{\mu}_A$")
+    line = line.replace("ζ̄", r"$\bar{\zeta}$").replace("β̃", r"$\tilde{\beta}$")
     line = line.replace("π̄", r"$\bar{\pi}$").replace("ī", r"$\bar{\imath}$")
     line = line.replace("ṅ", r"$\dot n$").replace("Ṅ", r"$\dot N$")
     line = line.replace(r"\[0, 1\]", "$[0, 1]$").replace(r"\[N − 1, N\]", "$[N - 1, N]$")
@@ -109,6 +110,9 @@ def convert(md):
             continue
         if ln.startswith("| Rungcharoenkitkul"):      # long name in a narrow table column
             ln = ln.replace("Rungcharoenkitkul", "Rungcharoen`\\-`{=latex}kitkul", 1)
+        if ln.startswith("!["):                       # images: drop alt text (caption follows below)
+            out.append(re.sub(r"^!\[[^\]]*\]", "![]", ln) + "{width=100%}")
+            continue
         out.append(inline_math(ln))
     body = "\n".join(out)
     title = re.search(r"^# (.*)$", md, re.M).group(1)
@@ -135,6 +139,7 @@ HEADER = r"""
 \newunicodechar{⊆}{\ensuremath{\subseteq}}
 \newunicodechar{𝒯}{\ensuremath{\mathcal{T}}}
 \newunicodechar{𝒜}{\ensuremath{\mathcal{A}}}
+\newunicodechar{𝒞}{\ensuremath{\mathcal{C}}}
 \usepackage{microtype}
 \usepackage{booktabs}
 \setlength{\parskip}{0.4em}
@@ -152,7 +157,7 @@ def main():
     common = ["pandoc", pmd, "--from", "markdown+tex_math_dollars+smart", "--pdf-engine=xelatex",
               "-V", "geometry:a4paper,margin=2.5cm", "-V", "fontsize=11pt", "-V", "documentclass=article",
               "-V", "colorlinks=true", "-V", "linkcolor=blue", "-V", "urlcolor=blue",
-              "--toc", "-H", hdr]
+              "--toc", "-H", hdr, "--resource-path", HERE]
     subprocess.run(common + ["--standalone", "-o", os.path.join(HERE, BASE + ".tex")], check=True)
     subprocess.run(common + ["-o", os.path.join(HERE, BASE + ".pdf")], check=True)
     os.remove(pmd)

@@ -474,18 +474,164 @@ The sign of the effect on r\* is thus model-dependent, and it is one of the few 
 
 Acemoglu's Hulten approximation is exact only for marginal changes. For large, non-marginal changes with σ < 1, second-order terms reduce measured gains (Section 2.3). New goods and quality change, on the other hand, may be missed by GDP altogether. As a result, task-based predictions for the near term (small) and the long run (potentially very large) are not easily compared with the same national-accounts data.
 
+## 7. A proposal: ENDO\_AI
+
+This section proposes a model that combines the main strands of the review: ENDO\_AI ("endogenous growth with AI"). It takes the task structure of Sections 1–2, makes the automation frontier depend on effective compute as in Section 4, lets AI do research including research on AI itself, and closes the model with forward-looking households, investors and AI labs. Two versions have been built and simulated; code, documentation and all results are in the [ENDO\_AI repository](https://github.com/krkszz/ENDO_AI). Sections 7.1–7.2 describe the model and its results so far; Section 7.3 proposes extensions that address the open questions of Section 6.
+
+### 7.1 Model structure in the common notation
+
+Time is annual from 2025. Symbols follow the introduction; ENDO\_AI's own names are given where they differ.
+
+**Production.** Output combines capital with a CES aggregate over tasks, as in (9), with an automated share β̃\_t and AI input X measured in worker-equivalents:
+
+```math
+Y_t = A_t K_t^{\alpha} Z_t^{1-\alpha}, \qquad Z_t = \left[\tilde\beta_t^{\frac{1}{\sigma}} X_t^{\rho} + (1-\tilde\beta_t)^{\frac{1}{\sigma}} L_{Y,t}^{\rho}\right]^{\frac{1}{\rho}}, \qquad X_t = \frac{S_t\,(1-u_A-h_t)\,H_t}{c} \tag{38}
+```
+
+H is the stock of AI hardware, S software efficiency (so S·H is effective compute, as in (25)), c the compute needed per worker-equivalent, u\_A the share of compute used for general research and h\_t the share that AI labs devote to their own R&D.
+
+**Capability and automation.** Capability ζ\_t is the log of cumulative effective training compute 𝒞\_t. As in GATE (29), it determines the share of tasks AI *can* do; here the mapping is logistic. Deployment β̃\_t follows with an adoption lag τ, and only where AI is cheaper than labour (a gate G\_t comparing the wage with the price of an AI worker-equivalent):
+
+```math
+\mathcal{C}_{t+1} = \mathcal{C}_t + \frac{f_T\, h_t\, S_t H_t}{\bar C}, \qquad \beta(\zeta) = \frac{\beta_{\max}}{1+e^{-(\zeta-\bar\zeta)/v}}, \qquad \tilde\beta_{t+1} = \tilde\beta_t + \frac{\beta(\zeta_{t+1})\, G_t - \tilde\beta_t}{\tau} \tag{39}
+```
+
+ζ̄ measures capability difficulty: how much effective compute beyond today is needed to automate half of the automatable tasks. Research tasks are automated by the same mechanism, with a separate share β̃\_R.
+
+**Ideas and AI software.** General ideas and AI software follow semi-endogenous laws of motion as in (4) and (26). Research inputs R\_A and R\_S are CES aggregates of human researchers and AI researchers, with automated share β̃\_R. Software progress also needs experimental compute and faces a ceiling S\_max:
+
+```math
+\frac{\dot a}{a} = \theta_A\, a^{\phi_A - 1}\left(\frac{R_A}{R_{A,0}}\right)^{\lambda_A}, \qquad \frac{\dot S}{S} = \theta_S\, S^{\phi_S - 1}\left(\frac{R_S}{R_{S,0}}\right)^{\lambda_S} \left(\frac{H_{\exp}}{H_{\exp,0}}\right)^{\gamma}\left(1 - \frac{\ln S}{\ln S_{\max}}\right) \tag{40}
+```
+
+The returns to software research ψ\_S = λ\_S/(1 − φ\_S) (ENDO\_AI's r\_S) decide whether AI-automated AI research accelerates (Section 4.2). Experimental compute scales with raw hardware, not H·S, so it is a weak link inside research (Section 6.5).
+
+**Physical limits.** Hardware can only run if it is powered, and power capacity E can expand only at a limited rate. Physical capital faces a construction limit:
+
+```math
+H_t \le \eta_t E_t, \qquad E_{t+1} \le (1-\delta_E)\, E_t\, e^{g_E}, \qquad K_{t+1} \le K_t\, e^{g_K^{\max}} \tag{41}
+```
+
+**Households.** A representative household with CRRA utility chooses consumption; the interest rate satisfies the Euler equation:
+
+```math
+1 + r_{t+1} = (1+\varrho)\left(\frac{c_{t+1}}{c_t}\right)^{\nu} \tag{42}
+```
+
+**Compute investment.** Competitive owners of chips and power invest until the rental rate of compute R\_H covers its user cost. With c\_H the hardware cost and c\_E the power cost per unit of compute, the user cost includes the expected capital loss from falling chip prices:
+
+```math
+R_{H,t+1} = (1+r_{t+1})\,(c_{H,t} + c_{E,t}) - (1-\delta_H)\, c_{H,t+1} - (1-\delta_E)\, c_{E,t} \tag{43}
+```
+
+If the power limit (41) binds, R\_H exceeds the user cost, and the difference is a scarcity rent on power.
+
+**AI labs.** Labs own the software, rent compute and sell AI services at a markup μ over the compute cost. They choose the R&D share of compute h\_t to maximise the present value of their profits, given the equilibrium price paths:
+
+```math
+MP_{X,t}\,\frac{S_t}{c} = \mu\, R_{H,t}, \qquad \max_{\{h_t\}} \sum_t \left(\prod_{s \le t} \frac{1}{1+r_s}\right) R_{H,t} H_t \left[\mu\,(1-u_A-h_t) - (1-u_A)\right] \tag{44}
+```
+
+The equilibrium is solved under perfect foresight: Newton's method on the interest-rate path for (42), nested in an iteration on the labs' R&D policy for (44). Labs capture only the markup, not the gains to workers, capital owners or general TFP, so private R&D differs from the planner's choice (the gap that GATE, as a planner model, cannot show; Section 4.3).
+
+### 7.2 Simulation results
+
+Two versions have been simulated for 2025–2075. **v1.0** closes the model with rules: a fixed saving rate, an exogenous path for AI-lab spending and an investment split based on current returns. **v2.0** is the perfect-foresight equilibrium of Section 7.1. Comparing them isolates what forward-looking behaviour adds. Three scenarios span the parameters that the review identifies as decisive:
+
+| Parameter | Bottleneck | Transformative | Explosive |
+| --- | --- | --- | --- |
+| Elasticity between tasks σ | 0.4 | 0.6 | 0.8 |
+| Returns to software research ψ\_S | 0.7 | 1.0 | 1.4 |
+| Maximum automatable share β\_max | 0.70 | 0.95 | 0.995 |
+| Capability difficulty ζ̄ (log-units of compute) | 16 | 12 | 9 |
+| Adoption lag τ (years) | 12 | 7 | 4 |
+| Maximum power build-out g\_E (per year) | 0.08 | 0.15 | 0.30 |
+
+**Scenario results.** Values are from v2.0; the last row compares average growth with v1.0.
+
+| Result | Bottleneck | Transformative | Explosive |
+| --- | --- | --- | --- |
+| GDP growth 2030 / 2040 / 2050 | 2.5 / 2.3 / 2.2% | 2.4 / 2.2 / 4.3% | 1.6 / 58 / 146% |
+| Real interest rate 2030 / 2050 | 6.4 / 5.8% | 6.6 / 9.7% | 8.9 / 820% |
+| Saving rate 2025 / 2050 | 24.9 / 23.8% | 23.8 / 14.7% | 14.8 / 0.0% |
+| Peak AI investment (% of GDP, year) | 0.02% (2030) | 0.12% (2051) | 4.3% (2035) |
+| Labs' R&D share of compute 2025 / 2035 / 2050 | 2 / 2 / 2% | 2 / 29 / 33% | 70 / 32 / 10% |
+| Tasks automated 2050 | 0% | 9% | 97% |
+| Labour share 2050 | 66% | 66% | 29% |
+| Average growth 2025–50: v2.0 (v1.0) | 2.3% (2.6%) | 2.6% (5.5%) | 51% (57%) |
+
+**Monte Carlo.** Both versions were run over random draws of σ, ψ\_S, β\_max, ζ̄, τ and g\_E (v2.0 also ν and μ).
+
+| Result | v1.0 (6,000 draws) | v2.0 (98 converged draws) |
+| --- | --- | --- |
+| Median average growth 2025–50 | 4.2% | 2.5% |
+| 95th percentile, 2025–50 | 14.6% | 6.2% |
+| Share of draws above 10% growth, 2025–50 | 11% | 3% |
+| Median average growth 2050–75 | 11.8% | 5.5% |
+| Strongest drivers of growth to 2050 (rank correlation) | ζ̄ (−0.68), σ (+0.49), ψ\_S (+0.32) | σ (+0.57), ν (−0.47), ζ̄ (−0.27) |
+| Strongest driver of growth 2050–75 | σ (+0.71) | σ (+0.80) |
+
+**Main findings.**
+
+1. **σ is the decisive parameter**, as Section 6.1 predicts. It is the strongest driver of long-run growth in both versions, and the labour share falls materially only when σ is high *and* almost all tasks are automated. This is the Baumol and weak-links result of Section 2 in a quantitative model.
+2. **Forward-looking behaviour lowers and delays growth.** Median growth to 2050 falls from 4.2% (rules) to 2.5% (equilibrium). Falling chip prices make it worthwhile to wait, and labs, which capture only the markup, invest in capability only when the payoff is near. In the Transformative scenario, takeoff comes about a decade later than in v1.0.
+3. **AI investment is driven by expectations and is close to all-or-nothing.** When labs expect large payoffs they devote up to 85% of compute to R&D, and AI investment reaches 4% of GDP; when they do not, it nearly disappears. Early AI investment is a strong predictor of later growth (rank correlation 0.67).
+4. **Interest rates rise before growth does.** In the Explosive scenario the real rate is 9% in 2030 while growth is still 1.6%, and the saving rate falls to 15% already in 2025. This is the Euler-equation signal of Section 6.6.
+5. **Preferences matter for the timing of AI.** ν, the inverse elasticity of intertemporal substitution, is the second-strongest driver of growth to 2050. A higher ν raises interest rates when growth is expected, which lowers the present value of AI R&D.
+6. **Physical limits shape the peak.** In explosive paths, growth peaks when software reaches its ceiling S\_max and then falls towards a rate set by power build-out and diminishing returns to research. The levels in explosive scenarios are therefore driven by assumed ceilings and should be read as timing, not as forecasts.
+
+Figure 1 compares GDP growth and AI investment under v1.0 and v2.0; Figure 2 summarises the v2.0 Monte Carlo.
+
+![Figure 1: GDP growth and AI investment, ENDO_AI v2.0 versus v1.0](../v2.0/output/fig2_v1_vs_v2.png)
+
+*Figure 1. GDP growth (top) and AI investment in chips and power as a share of GDP (bottom) by scenario; solid lines v2.0, dashed lines v1.0. Growth is shown capped at 100% per year.*
+
+![Figure 2: ENDO_AI v2.0 Monte Carlo](../v2.0/output/fig4_monte_carlo.png)
+
+*Figure 2. ENDO\_AI v2.0 Monte Carlo (98 converged draws): distribution of average growth (left), early AI investment against later growth (centre), and rank correlations of parameters with growth (right). The figure uses ENDO\_AI's original symbols: ε = σ, r\_S = ψ\_S, θ = ν and κ\_mid = ζ̄; the power build-out rate g\_P corresponds to g\_E.*
+
+### 7.3 Proposed extensions
+
+The next version of ENDO\_AI should address the open questions of Section 6 directly. Each extension below is tied to one of them and builds on a model from the review.
+
+| Extension | Open question | Building on | Modelling change |
+| --- | --- | --- | --- |
+| Endogenous new tasks | 6.3 | Acemoglu & Restrepo (2018) | Directed R&D raises both I and N; labour's task range n = N − I becomes endogenous |
+| Physical and cognitive tasks | 6.4 | Restrepo (2025); Bara (2025) | Two task blocks with different compute requirements; physical tasks also need robotics capital with its own cost path |
+| Forward-looking adoption | 6.2 | Comin & Gertler (2006); Anzoategui et al. (2019) | Firms spend resources to adopt automation; the adoption rate rises with spending and responds to interest rates |
+| Uncertainty about capability | 6.6 | — | Stochastic arrival of capability (regime switching); option value of waiting and risk premia |
+| Planner benchmark | 6.6 | GATE (2025) | Solve the planner problem with the same technology; measure the gap to the market equilibrium |
+| Separate elasticities | 6.1 | Jones & Tonetti (2026) | Different σ in goods and research; calibrate σ to past automation |
+| Distribution | 5.1 | Moll, Rachel & Restrepo (2022) | Workers and capital owners with different saving behaviour; returns to wealth |
+| Measurement check | 6.7, Appendix A | Acemoglu (2025); Baqaee & Farhi (2019) | Compare model TFP with the Hulten approximation (16) along simulated paths |
+
+Two of these change the economics most.
+
+**Endogenous new tasks.** Following Acemoglu and Restrepo, research can be directed either to automation or to creating new labour-intensive tasks, with value functions V\_I and V\_N. Labour's task range then evolves as
+
+```math
+\dot n_t = \dot N_t - \dot I_t, \qquad \dot N_t = \theta_N\, X_{N,t}^{\lambda_N}, \qquad X_{N,t} \text{ chosen where } V_{N,t} = V_{I,t} \tag{45}
+```
+
+This would test whether AI also creates new tasks for humans, or whether the AGI case n → 0 is reached in finite time, the key difference between Sections 1.3 and 3.
+
+**Uncertainty about capability arrival.** Perfect foresight overstates how precisely investors and households can anticipate AI. A two-state version, in which the economy switches from a slow-capability to a fast-capability regime at a stochastic date, would generate an option value of waiting and a risk premium on AI investment. It would also allow a test of the interest-rate signal of Section 6.6 under realistic uncertainty, the one prediction of these models that can be checked before the transition is complete.
+
 ## References
 
 - Acemoglu, D. (2025). [The simple macroeconomics of AI](https://www.nber.org/papers/w32487). *Economic Policy* 40(121), 13–58.
 - Acemoglu, D. and Autor, D. (2011). Skills, tasks and technologies: implications for employment and earnings. *Handbook of Labor Economics* 4B, 1043–1171.
 - Acemoglu, D. and Restrepo, P. (2018). [The race between man and machine: implications of technology for growth, factor shares, and employment](https://www.aeaweb.org/doi/10.1257/aer.20160696). *American Economic Review* 108(6), 1488–1542.
 - Aghion, P., Jones, B. F. and Jones, C. I. (2019). [Artificial intelligence and economic growth](https://www.nber.org/papers/w23928). In Agrawal, Gans and Goldfarb (eds.), *The Economics of Artificial Intelligence: An Agenda*, University of Chicago Press.
+- Anzoategui, D., Comin, D., Gertler, M. and Martinez, J. (2019). [Endogenous technology adoption and R&D as sources of business cycle persistence](https://www.aeaweb.org/doi/10.1257/mac.20170269). *American Economic Journal: Macroeconomics* 11(3), 67–110.
 - Autor, D., Levy, F. and Murnane, R. (2003). The skill content of recent technological change: an empirical exploration. *Quarterly Journal of Economics* 118(4), 1279–1333.
 - Baqaee, D. R. and Farhi, E. (2019). The macroeconomic impact of microeconomic shocks: beyond Hulten's theorem. *Econometrica* 87(4), 1155–1203.
 - Bara, M. (2025). [Moravec's paradox and Restrepo's model: limits of AGI automation in growth](https://arxiv.org/html/2509.24466v1). arXiv 2509.24466.
 - Baumol, W. J. (1967). Macroeconomics of unbalanced growth: the anatomy of urban crisis. *American Economic Review* 57(3), 415–426.
 - Baumol, W. J. and Bowen, W. G. (1966). *Performing Arts: The Economic Dilemma*. New York: Twentieth Century Fund.
+- Comin, D. and Gertler, M. (2006). [Medium-term business cycles](https://nber.org/papers/w10003). *American Economic Review* 96(3), 523–551.
 - Davidson, T. (2021). Could advanced AI drive explosive economic growth? Open Philanthropy report.
+- ENDO\_AI (2026). [ENDO\_AI: endogenous growth models for simulating AI scenarios](https://github.com/krkszz/ENDO_AI). GitHub repository, versions 1.0 and 2.0.
 - Erdil, E. and Besiroglu, T. (2023). Explosive growth from AI automation: a review of the arguments. Epoch AI working paper.
 - Epoch AI (2025). [GATE: an integrated assessment model for AI automation](https://arxiv.org/html/2503.04941v2). arXiv 2503.04941.
 - Farboodi, M., Koh, A. J. and Xia, A. (2026). [Data-driven automation](https://www.nber.org/papers/w35320). NBER Working Paper 35320.
