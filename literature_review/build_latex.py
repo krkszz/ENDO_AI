@@ -141,7 +141,7 @@ def main():
     open(pmd, "w", encoding="utf-8").write(convert(md))
     hdr = os.path.join(HERE, "_header.tex")
     open(hdr, "w").write(HEADER)
-    common = ["pandoc", pmd, "--from", "markdown+tex_math_dollars-smart", "--pdf-engine=xelatex",
+    common = ["pandoc", pmd, "--from", "markdown+tex_math_dollars+smart", "--pdf-engine=xelatex",
               "-V", "geometry:a4paper,margin=2.5cm", "-V", "fontsize=11pt", "-V", "documentclass=article",
               "-V", "colorlinks=true", "-V", "linkcolor=blue", "-V", "urlcolor=blue",
               "--toc", "-H", hdr]

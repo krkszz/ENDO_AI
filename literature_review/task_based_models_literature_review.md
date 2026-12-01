@@ -138,7 +138,7 @@ If the non-automated share 1 − β shrinks at a constant rate, the economy has 
 s_K = \frac{(BK)^{\rho}}{(BK)^{\rho} + (CL)^{\rho}}
 ```
 
-need not rise: tasks that are automated become cheap and lose their share of expenditure (Baumol's cost disease). Continuous automation can thus be reconciled with the Kaldor facts. The flip side is the Baumol bottleneck: for fixed β < 1, letting K → ∞ gives Y → A·C·L. Output is bounded by the labour-performed tasks, and growth requires automating an ever-larger share of them.
+need not rise: tasks that are automated become cheap and lose their share of expenditure (Baumol's cost disease). Continuous automation can thus be reconciled with the Kaldor facts. The flip side is the Baumol bottleneck: for fixed β < 1, letting K → ∞ gives Y → A·C·L. Output is bounded by the labour-performed tasks, and growth requires automating an ever-larger share of them. The term goes back to Baumol's (1967) analysis of unbalanced growth, the "cost disease"; the label "Baumol bottleneck" is a later usage in the literature on AI and growth.[^baumol]
 
 ### 2.2 Aghion, Jones and Jones (2019): automation of idea production
 
@@ -482,6 +482,8 @@ Acemoglu's Hulten approximation is exact only for marginal changes. For large, n
 - Aghion, P., Jones, B. F. and Jones, C. I. (2019). [Artificial intelligence and economic growth](https://www.nber.org/papers/w23928). In Agrawal, Gans and Goldfarb (eds.), *The Economics of Artificial Intelligence: An Agenda*, University of Chicago Press.
 - Autor, D., Levy, F. and Murnane, R. (2003). The skill content of recent technological change: an empirical exploration. *Quarterly Journal of Economics* 118(4), 1279–1333.
 - Bara, M. (2025). [Moravec's paradox and Restrepo's model: limits of AGI automation in growth](https://arxiv.org/html/2509.24466v1). arXiv 2509.24466.
+- Baumol, W. J. (1967). Macroeconomics of unbalanced growth: the anatomy of urban crisis. *American Economic Review* 57(3), 415–426.
+- Baumol, W. J. and Bowen, W. G. (1966). *Performing Arts: The Economic Dilemma*. New York: Twentieth Century Fund.
 - Davidson, T. (2021). Could advanced AI drive explosive economic growth? Open Philanthropy report.
 - Erdil, E. and Besiroglu, T. (2023). Explosive growth from AI automation: a review of the arguments. Epoch AI working paper.
 - Epoch AI (2025). [GATE: an integrated assessment model for AI automation](https://arxiv.org/html/2503.04941v2). arXiv 2503.04941.
@@ -494,7 +496,10 @@ Acemoglu's Hulten approximation is exact only for marginal changes. For large, n
 - Jones, C. I. and Tonetti, C. (2026). [Past automation and future A.I.: how weak links tame the growth explosion](https://web.stanford.edu/~chadj/JonesTonetti_Automation.pdf). Working paper, Stanford GSB.
 - Korinek, A. and Suh, D. (2024). [Scenarios for the transition to AGI](https://www.nber.org/papers/w32255). NBER Working Paper 32255.
 - Moll, B., Rachel, L. and Restrepo, P. (2022). [Uneven growth: automation's impact on income and wealth inequality](https://nber.org/papers/w28440). *Econometrica* 90(6), 2645–2683.
+- Nordhaus, W. D. (2008). Baumol's diseases: a macroeconomic perspective. *B.E. Journal of Macroeconomics* 8(1) (Contributions), Article 9.
 - Restrepo, P. (2025). [We won't be missed: work and growth in the AGI world](https://www.nber.org/papers/w34423). NBER Working Paper 34423; in Agrawal, Brynjolfsson and Korinek (eds.), *The Economics of Transformative AI*.
 - Rungcharoenkitkul, P. (2026). [Transformative AI and demand bottlenecks](https://www.bis.org/publications/working-paper-1381-transformative-ai-and-demand-bottlenecks.pdf). BIS Working Paper 1381.
 - Trammell, P. and Korinek, A. (2023). [Economic growth under transformative AI](https://www.nber.org/papers/w31815). NBER Working Paper 31815.
 - Zeira, J. (1998). Workers, machines, and economic growth. *Quarterly Journal of Economics* 113(4), 1091–1117.
+
+[^baumol]: Baumol and Bowen (1966) observed that a string quartet needs as many musicians and as much time as two centuries ago: productivity in live performance barely grows, while musicians' wages rise with wages elsewhere, so the relative cost of performances rises without limit. Baumol (1967) generalised this into a two-sector model with a "progressive" sector (fast productivity growth, e.g. manufacturing) and a "stagnant" sector (little productivity growth, e.g. education, health, the arts). If the two outputs are complements, so that demand for the stagnant sector's output does not collapse as its relative price rises, employment and expenditure shift towards the stagnant sector, and aggregate productivity growth converges to that of the stagnant sector. Nordhaus (2008) finds strong support for this pattern in US industry data. Aghion, Jones and Jones (2019) transferred the argument from sectors to tasks: with σ < 1, automated tasks become cheap and shrink as a share of expenditure, so growth is governed by the tasks that remain hard to automate. Baumol's two-sector model is the special case of Section 2.1 with one automated and one non-automated "task". The label "Baumol bottleneck" is an informal term used in later work on transformative AI and explosive growth (e.g. Trammell and Korinek, 2023; Erdil and Besiroglu, 2023); Jones and Tonetti (2026) use the equivalent term "weak links".
