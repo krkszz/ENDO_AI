@@ -76,7 +76,9 @@ def inline_math(line):
         while sp.startswith("(") and sp.count("(") > sp.count(")"):
             pre, sp = pre + "(", sp[1:]
         while (sp.endswith(")") and sp.count(")") > sp.count("(")) or sp.endswith("("):
-            post, sp = sp[-1] + post, sp[:-1].rstrip()
+            ch, sp = sp[-1], sp[:-1]
+            ws = sp[len(sp.rstrip()):]          # keep the space before a moved bracket
+            post, sp = ws + ch + post, sp.rstrip()
         body = re.sub(r"\$([^$]+)\$",
                       lambda k: k.group(1) + (" " if re.search(r"\\[A-Za-z]+$", k.group(1)) else ""), sp)
         body = "".join(ops.get(ch, ch) if ch in ops and ch not in "<>=+/" else ch for ch in body)

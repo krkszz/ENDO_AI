@@ -132,9 +132,9 @@ To make the extensions comparable, every model is written in one
 notation. Where an original paper uses different symbols, the mapping is
 noted in the text. Time subscripts are dropped when they are not needed.
 
-\textbf{Tasks and aggregation.} A unit measure of tasks
-\(i \in [0, 1]\)(or a shifting interval \([N - 1, N]\) when new tasks
-are created) is combined with constant elasticity \(\sigma\):
+\textbf{Tasks and aggregation.} A unit measure of tasks \(i \in [0, 1]\)
+(or a shifting interval \([N - 1, N]\) when new tasks are created) is
+combined with constant elasticity \(\sigma\):
 
 \[
 Y = A \left( \int_0^1 y(i)^{\frac{\sigma-1}{\sigma}} \, di \right)^{\frac{\sigma}{\sigma-1}}, \qquad \rho \equiv \frac{\sigma-1}{\sigma}
@@ -519,15 +519,39 @@ accumulation}\label{korinek-and-suh-2024-the-race-between-automation-and-capital
 Korinek and Suh order tasks by complexity, naturally measured as the
 compute a machine needs to perform them. Let \(\Phi(i)\) be the measure
 of tasks of complexity at most i. An automation index \(I_{t}\), growing
-exogenously in line with Moore's-law-type regularities, makes all tasks
-with \(i \le I_{t}\) automatable, so the automatable share is
+exogenously in line with Moore's-law-type regularities,\footnote{``Moore's-law-type
+  regularities'' are empirical patterns of steady exponential
+  improvement in a technology: a performance or cost measure improves by
+  a roughly constant percentage per year, so it doubles (or halves) at
+  regular intervals. The name comes from Moore (1965), who observed that
+  the number of transistors that could economically be placed on a chip
+  had doubled every year; Moore (1975) revised this to roughly every two
+  years. It is an empirical regularity rather than a law of nature,
+  sustained for decades partly because the industry planned its roadmaps
+  around it, and it has slowed since the 2010s. Related regularities
+  include the price-performance of computing (computations per dollar,
+  doubling roughly every two to three years for recent AI hardware),
+  algorithmic efficiency in AI (the compute needed for a given
+  performance level falls exponentially), and Wright's law (Wright,
+  1936): unit costs fall by a constant percentage with each doubling of
+  cumulative production, first observed for aircraft and later for solar
+  modules, batteries and chips. Wright's law ties improvement to
+  production experience rather than to time, but with exponentially
+  growing output it is also exponential in time, and Nagy et al.~(2013)
+  find that the two laws forecast about equally well. Korinek and Suh's
+  exogenous exponential growth of the automation index \(I_{t}\) treats
+  automation as following such a trend; the compute-based models of
+  Section 4 instead derive hardware and software improvement from R\&D
+  and investment, so the trend becomes an outcome that can speed up,
+  slow down or hit physical ceilings.} makes all tasks with
+\(i \le I_{t}\) automatable, so the automatable share is
 
 \[
 \beta_t = \Phi(I_t)
 \]
 
-The mechanism is transparent in the \(\sigma = 1\)(Zeira) version of the
-common framework. With \(k(i) = K/\beta\) and
+The mechanism is transparent in the \(\sigma = 1\) (Zeira) version of
+the common framework. With \(k(i) = K/\beta\) and
 \(\ell(i) = L/(1 - \beta )\) as in Section 1.1, the wage is
 
 \[
@@ -1050,10 +1074,10 @@ far ahead of physical ones (Moravec's paradox). If physical bottleneck
 tasks need much more compute, or need robotics capital with its own cost
 dynamics, they become the long-lived weak links (Bara, 2025). In the AGI
 limit, growth is pinned down by the growth of compute,
-\(g_{Y} \to g_{Q}\)(Restrepo). This shifts the question to the supply of
-compute: chips, energy and the physical capital that produces them. Only
-GATE has physical ceilings and adjustment costs, and their parameters
-are speculative.
+\(g_{Y} \to g_{Q}\) (Restrepo). This shifts the question to the supply
+of compute: chips, energy and the physical capital that produces them.
+Only GATE has physical ceilings and adjustment costs, and their
+parameters are speculative.
 
 \hypertarget{returns-to-research-psi-and-psi_s}{%
 \subsubsection{\texorpdfstring{6.5 Returns to research, \(\psi\) and
@@ -1199,6 +1223,17 @@ large) are not easily compared with the same national-accounts data.
   impact on income and wealth inequality}. \emph{Econometrica} 90(6),
   2645--2683.
 \item
+  Moore, G. E. (1965). Cramming more components onto integrated
+  circuits. \emph{Electronics} 38(8), 114--117.
+\item
+  Moore, G. E. (1975). Progress in digital integrated electronics.
+  \emph{IEEE International Electron Devices Meeting, Technical Digest},
+  11--13.
+\item
+  Nagy, B., Farmer, J. D., Bui, Q. M. and Trancik, J. E. (2013).
+  Statistical basis for predicting technological progress. \emph{PLOS
+  ONE} 8(2), e52669.
+\item
   Nordhaus, W. D. (2008). Baumol's diseases: a macroeconomic
   perspective. \emph{B.E. Journal of Macroeconomics} 8(1)
   (Contributions), Article 9.
@@ -1215,6 +1250,9 @@ large) are not easily compared with the same national-accounts data.
   Trammell, P. and Korinek, A. (2023).
   \href{https:$//$www.nber.org/papers$/w31815$}{Economic growth under
   transformative AI}. NBER Working Paper 31815.
+\item
+  Wright, T. P. (1936). Factors affecting the cost of airplanes.
+  \emph{Journal of the Aeronautical Sciences} 3(4), 122--128.
 \item
   Zeira, J. (1998). Workers, machines, and economic growth.
   \emph{Quarterly Journal of Economics} 113(4), 1091--1117.
