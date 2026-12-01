@@ -66,6 +66,11 @@
 \newunicodechar{∈}{\ensuremath{\in}}
 \newunicodechar{≡}{\ensuremath{\equiv}}
 \newunicodechar{·}{\ensuremath{\cdot}}
+\newunicodechar{≈}{\ensuremath{\approx}}
+\newunicodechar{∫}{\ensuremath{\int}}
+\newunicodechar{⊆}{\ensuremath{\subseteq}}
+\newunicodechar{𝒯}{\ensuremath{\mathcal{T}}}
+\newunicodechar{𝒜}{\ensuremath{\mathcal{A}}}
 \usepackage{microtype}
 \usepackage{booktabs}
 \setlength{\parskip}{0.4em}
@@ -137,7 +142,7 @@ noted in the text. Time subscripts are dropped when they are not needed.
 combined with constant elasticity \(\sigma\):
 
 \[
-Y = A \left( \int_0^1 y(i)^{\frac{\sigma-1}{\sigma}} \, di \right)^{\frac{\sigma}{\sigma-1}}, \qquad \rho \equiv \frac{\sigma-1}{\sigma}
+Y = A \left( \int_0^1 y(i)^{\frac{\sigma-1}{\sigma}} \, di \right)^{\frac{\sigma}{\sigma-1}}, \qquad \rho \equiv \frac{\sigma-1}{\sigma} \tag{1}
 \]
 
 \(\sigma < 1 (\rho < 0)\) means tasks are gross complements (``weak
@@ -147,7 +152,7 @@ links''); \(\sigma \to 1\) gives the Cobb-Douglas case.
 is technically automatable, by capital or AI:
 
 \[
-y(i) = \begin{cases} \gamma_K(i)\, k(i) + \gamma_L(i)\, \ell(i) & \text{if } i \le I \quad \text{(automatable)} \\ \gamma_L(i)\, \ell(i) & \text{if } i > I \end{cases}
+y(i) = \begin{cases} \gamma_K(i)\, k(i) + \gamma_L(i)\, \ell(i) & \text{if } i \le I \quad \text{(automatable)} \\ \gamma_L(i)\, \ell(i) & \text{if } i > I \end{cases} \tag{2}
 \]
 
 I is the \textbf{automation frontier}, and \(\beta \equiv I - (N - 1)\)
@@ -158,14 +163,14 @@ is the share of tasks that are automatable (\(\beta = I\) on
 capital if and only if capital is the cheaper way to produce it:
 
 \[
-\frac{R}{\gamma_K(i)} < \frac{w}{\gamma_L(i)}
+\frac{R}{\gamma_K(i)} < \frac{w}{\gamma_L(i)} \tag{3}
 \]
 
 \textbf{Ideas.} Where technology is endogenous, ideas follow a
 semi-endogenous law of motion with research input \(X_{A}\):
 
 \[
-\dot A = \theta\, A^{\phi} X_A^{\lambda}, \qquad \psi \equiv \frac{\lambda}{1-\phi}
+\dot A = \theta\, A^{\phi} X_A^{\lambda}, \qquad \psi \equiv \frac{\lambda}{1-\phi} \tag{4}
 \]
 
 \(\psi\), the \textbf{returns to research}, is the key parameter for
@@ -227,7 +232,7 @@ by capital and capital and labour spread evenly over their tasks
 (\(k(i) = K/\beta\), \(\ell(i) = L/(1 - \beta )\)), output is
 
 \[
-\ln Y = \ln A + \int_0^1 \ln y(i)\, di \quad \Rightarrow \quad Y = A \left(\frac{K}{\beta}\right)^{\beta} \left(\frac{L}{1-\beta}\right)^{1-\beta}
+\ln Y = \ln A + \int_0^1 \ln y(i)\, di \quad \Rightarrow \quad Y = A \left(\frac{K}{\beta}\right)^{\beta} \left(\frac{L}{1-\beta}\right)^{1-\beta} \tag{5}
 \]
 
 The automation share \(\beta\) \emph{is} the capital share:
@@ -257,7 +262,7 @@ log-supermodularity, the task space is partitioned by thresholds
 \(I_{L} < I_{H}\), at which adjacent groups are indifferent:
 
 \[
-\frac{w_L}{\gamma_L(I_L)} = \frac{w_M}{\gamma_M(I_L)}, \qquad \frac{w_M}{\gamma_M(I_H)} = \frac{w_H}{\gamma_H(I_H)}
+\frac{w_L}{\gamma_L(I_L)} = \frac{w_M}{\gamma_M(I_L)}, \qquad \frac{w_M}{\gamma_M(I_H)} = \frac{w_H}{\gamma_H(I_H)} \tag{6}
 \]
 
 Routine-biased technical change automates tasks in the middle of the
@@ -280,7 +285,7 @@ newer tasks), and \(\gamma_{K}(i) = 1\). When automatable tasks are
 produced by capital, the common framework gives the reduced form
 
 \[
-Y = \left[ (I - N + 1)^{\frac{1}{\sigma}} K^{\frac{\sigma-1}{\sigma}} + \Gamma(N,I)^{\frac{1}{\sigma}} L^{\frac{\sigma-1}{\sigma}} \right]^{\frac{\sigma}{\sigma-1}}, \qquad \Gamma(N,I) \equiv \int_I^N \gamma_L(i)^{\sigma-1} \, di
+Y = \left[ (I - N + 1)^{\frac{1}{\sigma}} K^{\frac{\sigma-1}{\sigma}} + \Gamma(N,I)^{\frac{1}{\sigma}} L^{\frac{\sigma-1}{\sigma}} \right]^{\frac{\sigma}{\sigma-1}}, \qquad \Gamma(N,I) \equiv \int_I^N \gamma_L(i)^{\sigma-1} \, di \tag{7}
 \]
 
 This is a CES whose \textbf{share parameters are endogenous}: they are
@@ -288,7 +293,7 @@ set by the task frontiers I and N, not by fixed technology. The labour
 share is
 
 \[
-s_L = \frac{\Gamma(N,I)\, w^{1-\sigma}}{(I-N+1)\, R^{1-\sigma} + \Gamma(N,I)\, w^{1-\sigma}}
+s_L = \frac{\Gamma(N,I)\, w^{1-\sigma}}{(I-N+1)\, R^{1-\sigma} + \Gamma(N,I)\, w^{1-\sigma}} \tag{8}
 \]
 
 The comparative statics define the vocabulary of the field:
@@ -339,7 +344,7 @@ automation process. With \(\sigma < 1\), a share \(\beta\) of tasks done
 by capital and inputs spread evenly, the common framework gives
 
 \[
-Y = A\left[\beta^{1-\rho} K^{\rho} + (1-\beta)^{1-\rho} L^{\rho}\right]^{1/\rho} = A\left[(B K)^{\rho} + (C L)^{\rho}\right]^{1/\rho}, \qquad B \equiv \beta^{\frac{1-\rho}{\rho}},\; C \equiv (1-\beta)^{\frac{1-\rho}{\rho}}
+Y = A\left[\beta^{1-\rho} K^{\rho} + (1-\beta)^{1-\rho} L^{\rho}\right]^{1/\rho} = A\left[(B K)^{\rho} + (C L)^{\rho}\right]^{1/\rho}, \qquad B \equiv \beta^{\frac{1-\rho}{\rho}},\; C \equiv (1-\beta)^{\frac{1-\rho}{\rho}} \tag{9}
 \]
 
 This is the Zeira economy of Section 1.1 for general \(\sigma\). The
@@ -349,7 +354,7 @@ therefore observationally equivalent to \textbf{labour-augmenting}
 technical change, with growth rate
 
 \[
-g_C = -\frac{1-\rho}{\rho}\, g_{1-\beta} > 0 \quad \text{when } 1-\beta \text{ shrinks}
+g_C = -\frac{1-\rho}{\rho}\, g_{1-\beta} > 0 \quad \text{when } 1-\beta \text{ shrinks} \tag{10}
 \]
 
 If the non-automated share \(1 - \beta\) shrinks at a constant rate, the
@@ -357,7 +362,7 @@ economy has an asymptotic balanced growth path with a constant capital
 share. The capital share
 
 \[
-s_K = \frac{(BK)^{\rho}}{(BK)^{\rho} + (CL)^{\rho}}
+s_K = \frac{(BK)^{\rho}}{(BK)^{\rho} + (CL)^{\rho}} \tag{11}
 \]
 
 need not rise: tasks that are automated become cheap and lose their
@@ -401,14 +406,14 @@ tasks in Cobb-Douglas fashion, with a share \(\beta_{A}\) automated, and
 let goods be \(Y = A K^{\alpha} L^{1-\alpha}\):
 
 \[
-\dot A = \theta\, A^{\phi} \left(K^{\beta_A} L_A^{1-\beta_A}\right)^{\lambda}
+\dot A = \theta\, A^{\phi} \left(K^{\beta_A} L_A^{1-\beta_A}\right)^{\lambda} \tag{12}
 \]
 
 On a balanced growth path, \(g_{K} = g_{Y} = g_{A}/(1 - \alpha ) + n\).
 Solving the idea equation for a constant \(g_{A}\) gives
 
 \[
-g_A = \frac{\lambda n}{1 - \phi - \lambda \beta_A / (1-\alpha)}
+g_A = \frac{\lambda n}{1 - \phi - \lambda \beta_A / (1-\alpha)} \tag{13}
 \]
 
 Three regimes follow:
@@ -453,14 +458,14 @@ shares and aggregate TFP growth follow from the common framework (a
 Hulten-type identity):
 
 \[
-s(i) = \frac{p(i)^{1-\sigma}}{\int_0^1 p(j)^{1-\sigma}\, dj}, \qquad g_{\text{TFP}} = -\int_0^1 s(i)\, g_{p(i)} \, di
+s(i) = \frac{p(i)^{1-\sigma}}{\int_0^1 p(j)^{1-\sigma}\, dj}, \qquad g_{\text{TFP}} = -\int_0^1 s(i)\, g_{p(i)} \, di \tag{14}
 \]
 
 With \(\sigma < 1\), tasks whose prices fall quickly (automated tasks)
 lose cost share. The expenditure share of the automated set,
 
 \[
-s_{\text{auto}} = \frac{\int_0^{\beta} p(i)^{1-\sigma}\, di}{\int_0^1 p(i)^{1-\sigma}\, di}
+s_{\text{auto}} = \frac{\int_0^{\beta} p(i)^{1-\sigma}\, di}{\int_0^1 p(i)^{1-\sigma}\, di} \tag{15}
 \]
 
 shrinks as machine productivity improves. Aggregate growth stays close
@@ -484,13 +489,14 @@ microeconomic effect is a cost saving \(\pi(i)\) on a set of tasks,
 Hulten's theorem gives, to first order,
 
 \[
-\Delta \ln \text{TFP} \approx \int_0^1 s(i)\, \pi(i)\, di \approx s_{\text{exp}} \times \kappa \times \bar{\pi}
+\Delta \ln \text{TFP} \approx \int_0^1 s(i)\, \pi(i)\, di \approx s_{\text{exp}} \times \kappa \times \bar{\pi} \tag{16}
 \]
 
 The three factors are the GDP share of AI-exposed tasks
 \(s_{\text{exp}}\), the fraction of those that are profitably automated
 or augmented within the horizon \(\kappa\), and the average cost saving
-\(\bar{\pi}\).
+\(\bar{\pi}\). Appendix A derives (16) from Hulten's theorem and gives
+the exact CES result with its second-order correction.
 
 With existing task-level evidence he obtains TFP gains of at most 0.71\%
 over ten years. Adjusting for ``hard'' tasks without objective success
@@ -547,7 +553,7 @@ exogenously in line with Moore's-law-type regularities,\footnote{``Moore's-law-t
 \(i \le I_{t}\) automatable, so the automatable share is
 
 \[
-\beta_t = \Phi(I_t)
+\beta_t = \Phi(I_t) \tag{17}
 \]
 
 The mechanism is transparent in the \(\sigma = 1\) (Zeira) version of
@@ -555,7 +561,7 @@ the common framework. With \(k(i) = K/\beta\) and
 \(\ell(i) = L/(1 - \beta )\) as in Section 1.1, the wage is
 
 \[
-w = \frac{\partial Y}{\partial L} = (1-\beta)\frac{Y}{L} = A\left[\frac{k(i)}{\ell(i)}\right]^{\beta} = A\left[\frac{K/\beta}{L/(1-\beta)}\right]^{\beta}
+w = \frac{\partial Y}{\partial L} = (1-\beta)\frac{Y}{L} = A\left[\frac{k(i)}{\ell(i)}\right]^{\beta} = A\left[\frac{K/\beta}{L/(1-\beta)}\right]^{\beta} \tag{18}
 \]
 
 Wages depend on capital per automated task relative to labour per human
@@ -597,7 +603,7 @@ covers the whole task space \((I = 1)\). Within each work type, humans
 and compute are perfect substitutes:
 
 \[
-X(\omega) = \ell(\omega) + \frac{Q(\omega)}{\alpha(\omega)}, \qquad Y = F\big(\{X(\omega)\}_{\omega \in \Omega}\big), \; F \text{ CRS}
+X(\omega) = \ell(\omega) + \frac{Q(\omega)}{\alpha(\omega)}, \qquad Y = F\big(\{X(\omega)\}_{\omega \in \Omega}\big), \; F \text{ CRS} \tag{19}
 \]
 
 Work \(\omega\) is a \textbf{bottleneck} if output cannot grow without
@@ -620,14 +626,14 @@ As compute grows:
 \end{itemize}
 
 \[
-Y_t \approx a_Q\, Q_t + a_L\, L \quad \Rightarrow \quad g_Y \to g_Q
+Y_t \approx a_Q\, Q_t + a_L\, L \quad \Rightarrow \quad g_Y \to g_Q \tag{20}
 \]
 
 Wages are capped by the compute cost of replicating human work: in any
 work type where compute is used,
 
 \[
-w(\omega) \le \alpha(\omega)\, p_Q
+w(\omega) \le \alpha(\omega)\, p_Q \tag{21}
 \]
 
 Wages therefore decouple from GDP: they no longer rise with output, only
@@ -652,7 +658,7 @@ labour X is produced from capital at a constant rate,
 \(X = \kappa_{X} K_{X}\):
 
 \[
-Y = A\,K^{\alpha}\,(L + X)^{1-\alpha} \;\xrightarrow{X \gg L}\; Y \propto A\,K
+Y = A\,K^{\alpha}\,(L + X)^{1-\alpha} \;\xrightarrow{X \gg L}\; Y \propto A\,K \tag{22}
 \]
 
 The economy becomes an AK model. Growth jumps to a permanently higher
@@ -696,14 +702,14 @@ researchers can be accumulated like capital. In the common notation,
 with AI research labour \(X_{A} = \kappa_{X} K_{A}\):
 
 \[
-\dot A = \theta\, A^{\phi}\, (L_A + X_A)^{\lambda}, \qquad X_A = \kappa_X K_A, \qquad K_A \propto Y \propto A^{\frac{1}{1-\alpha}}
+\dot A = \theta\, A^{\phi}\, (L_A + X_A)^{\lambda}, \qquad X_A = \kappa_X K_A, \qquad K_A \propto Y \propto A^{\frac{1}{1-\alpha}} \tag{23}
 \]
 
 When \(X_{A} \gg L_{A}\) this is the full-automation case of Section
 2.2. Growth is explosive if and only if
 
 \[
-\phi + \frac{\lambda}{1-\alpha} > 1 \quad \Longleftrightarrow \quad \psi > 1-\alpha
+\phi + \frac{\lambda}{1-\alpha} > 1 \quad \Longleftrightarrow \quad \psi > 1-\alpha \tag{24}
 \]
 
 So when AI researchers are financed out of output, explosive growth
@@ -723,14 +729,14 @@ per dollar or per second) and software efficiency S (effective FLOP per
 physical FLOP), with effective compute
 
 \[
-C_{\text{eff}} = H \cdot S
+C_{\text{eff}} = H \cdot S \tag{25}
 \]
 
 If AI research is itself performed by AI, the research input for
 software scales with effective compute. With hardware held fixed:
 
 \[
-\dot S = \theta_S\, S^{\phi_S}\, \big(H S\big)^{\lambda_S} \quad \Rightarrow \quad \frac{\dot S}{S} \propto S^{\phi_S + \lambda_S - 1}, \qquad \psi_S \equiv \frac{\lambda_S}{1-\phi_S}
+\dot S = \theta_S\, S^{\phi_S}\, \big(H S\big)^{\lambda_S} \quad \Rightarrow \quad \frac{\dot S}{S} \propto S^{\phi_S + \lambda_S - 1}, \qquad \psi_S \equiv \frac{\lambda_S}{1-\phi_S} \tag{26}
 \]
 
 Software progress accelerates (a ``software intelligence explosion'') if
@@ -768,11 +774,11 @@ notation, the main blocks are as follows.
 with ceilings:
 
 \[
-\frac{\dot H}{H} = \theta_H\, H^{\phi_H - 1}\, \big(I_H^{RD}\big)^{\lambda_H}\, \Lambda_H(H), \qquad \frac{\dot S}{S} = \theta_S\, S^{\phi_S - 1}\, \big(I_S^{RD}\big)^{\lambda_S}\, \Lambda_S(S)
+\frac{\dot H}{H} = \theta_H\, H^{\phi_H - 1}\, \big(I_H^{RD}\big)^{\lambda_H}\, \Lambda_H(H), \qquad \frac{\dot S}{S} = \theta_S\, S^{\phi_S - 1}\, \big(I_S^{RD}\big)^{\lambda_S}\, \Lambda_S(S) \tag{27}
 \]
 
 \[
-\Lambda_H(H) = \frac{\log H^{\max} - \log H}{\log H^{\max} - \log H_0}
+\Lambda_H(H) = \frac{\log H^{\max} - \log H}{\log H^{\max} - \log H_0} \tag{28}
 \]
 
 GATE's own spillover parameter corresponds to \(1 - \phi\) in our
@@ -788,7 +794,7 @@ automation, and a ``FLOP gap'' \(\Delta\) of orders of magnitude below
 it:
 
 \[
-\beta(C) = \begin{cases} \beta_0 & C \le T/10^{\Delta} \\ \beta_0 + (1-\beta_0)\, \dfrac{\log C - \log(T/10^{\Delta})}{\Delta \log 10} & T/10^{\Delta} < C \le T \\ 1 & C > T \end{cases}
+\beta(C) = \begin{cases} \beta_0 & C \le T/10^{\Delta} \\ \beta_0 + (1-\beta_0)\, \dfrac{\log C - \log(T/10^{\Delta})}{\Delta \log 10} & T/10^{\Delta} < C \le T \\ 1 & C > T \end{cases} \tag{29}
 \]
 
 This is the Korinek--Suh distribution \(\Phi\) of Section 3.1, made
@@ -832,14 +838,14 @@ automation cannot raise the long-run return. With finite lives
 W\^{}s(r) slopes upward. Equilibrium is then
 
 \[
-W^{s}(r) = K^{d}(r;\, \beta), \qquad \frac{\partial K^{d}}{\partial \beta} > 0 \;\Rightarrow\; \frac{d r^{*}}{d \beta} > 0
+W^{s}(r) = K^{d}(r;\, \beta), \qquad \frac{\partial K^{d}}{\partial \beta} > 0 \;\Rightarrow\; \frac{d r^{*}}{d \beta} > 0 \tag{30}
 \]
 
 The unit-cost (factor-price frontier) condition of the common framework
 shows what this means for wages:
 
 \[
-s_L\, d\ln w + s_K\, d\ln R = d\ln \text{TFP}_{\text{auto}}
+s_L\, d\ln w + s_K\, d\ln R = d\ln \text{TFP}_{\text{auto}} \tag{31}
 \]
 
 Any rise in the return to capital R absorbs part of the productivity
@@ -858,7 +864,7 @@ labour). The incentive to automate rises with the wage of the labour it
 replaces:
 
 \[
-V_I \propto \left(\frac{w}{\gamma_L} - \frac{R}{\gamma_K}\right) \times \text{(market size)}, \qquad \frac{\partial V_I}{\partial w} > 0
+V_I \propto \left(\frac{w}{\gamma_L} - \frac{R}{\gamma_K}\right) \times \text{(market size)}, \qquad \frac{\partial V_I}{\partial w} > 0 \tag{32}
 \]
 
 As an economy grows and low-skill wages rise, innovation shifts towards
@@ -884,16 +890,16 @@ and \(d_{x}\) the rate at which rents become obsolete, the arrival rate
 of innovations in sector \(x \in\) \{A (AI), H (human)\} is
 
 \[
-\iota_x(\mu) = \max\left\{0,\; \frac{\mu}{\varepsilon\, \eta_x} - (\varrho + d_x)\right\}, \qquad \hat\mu_x = \varepsilon\, \eta_x\, (\varrho + d_x)
+\iota_x(\mu) = \max\left\{0,\; \frac{\mu}{\varepsilon\, \eta_x} - (\varrho + d_x)\right\}, \qquad \hat\mu_x = \varepsilon\, \eta_x\, (\varrho + d_x) \tag{33}
 \]
 
 Automation raises the investment share and lowers \(\mu\). Once \(\mu\)
-falls to the AI entry threshold \(\mu\)̂\_A, AI innovation stops:
+falls to the AI entry threshold \(\hat{\mu}_A\), AI innovation stops:
 transformative AI may carry the seed of its own slowdown. With an
 automated task share \(\beta\) (\(\phi\) in the paper), trend growth is
 
 \[
-g = \frac{\beta}{1-\beta}\, g_A + g_H, \qquad r^{*} = \varrho + g \;\text{ (log utility)}
+g = \frac{\beta}{1-\beta}\, g_A + g_H, \qquad r^{*} = \varrho + g \;\text{ (log utility)} \tag{34}
 \]
 
 In the central scenario, the labour task share stalls at about 48\%
@@ -932,7 +938,7 @@ productivity of tasks that are already automated, \(\gamma_{K}(i)\) for
 notation, schematically:
 
 \[
-\dot I = f\big(\mathcal{D}\big), \qquad \gamma_K(i) = g\big(\mathcal{D}_i\big), \qquad \dot{\mathcal{D}} \propto \text{activity in automated tasks}
+\dot I = f\big(\mathcal{D}\big), \qquad \gamma_K(i) = g\big(\mathcal{D}_i\big), \qquad \dot{\mathcal{D}} \propto \text{activity in automated tasks} \tag{35}
 \]
 
 Automation remains slow in the long run, with labour's task share
@@ -1009,7 +1015,7 @@ explicit. With a share \(1 - \beta\) of tasks left to labour and
 unlimited capital,
 
 \[
-\lim_{K \to \infty} Y = A\, (1-\beta)^{\frac{1}{\sigma-1}}\, L
+\lim_{K \to \infty} Y = A\, (1-\beta)^{\frac{1}{\sigma-1}}\, L \tag{36}
 \]
 
 With 1\% of tasks left to labour, this bound is \(10^{4}\) times the
@@ -1054,7 +1060,7 @@ Acemoglu and Restrepo's stabilising force is new labour-intensive tasks.
 Labour's task range evolves as
 
 \[
-\dot n = \dot N - \dot I
+\dot n = \dot N - \dot I \tag{37}
 \]
 
 The AGI models of Section 3 mostly hold the task space fixed and let I
@@ -1165,6 +1171,10 @@ large) are not easily compared with the same national-accounts data.
   recent technological change: an empirical exploration. \emph{Quarterly
   Journal of Economics} 118(4), 1279--1333.
 \item
+  Baqaee, D. R. and Farhi, E. (2019). The macroeconomic impact of
+  microeconomic shocks: beyond Hulten's theorem. \emph{Econometrica}
+  87(4), 1155--1203.
+\item
   Bara, M. (2025).
   \href{https:$//$arxiv.org/html$/2509.24466v1$}{Moravec's paradox and
   Restrepo's model: limits of AGI automation in growth}. arXiv
@@ -1201,6 +1211,9 @@ large) are not easily compared with the same national-accounts data.
   Hémous, D. and Olsen, M. (2022). The rise of the machines: automation,
   horizontal innovation, and income inequality. \emph{American Economic
   Journal: Macroeconomics} 14(1), 179--223.
+\item
+  Hulten, C. R. (1978). Growth accounting with intermediate inputs.
+  \emph{Review of Economic Studies} 45(3), 511--518.
 \item
   Jones, C. I. (1995). R\&D-based models of economic growth.
   \emph{Journal of Political Economy} 103(4), 759--784.
@@ -1257,5 +1270,175 @@ large) are not easily compared with the same national-accounts data.
   Zeira, J. (1998). Workers, machines, and economic growth.
   \emph{Quarterly Journal of Economics} 113(4), 1091--1117.
 \end{itemize}
+
+\hypertarget{appendix-a.-deriving-the-hulten-approximation-of-section-2.4}{%
+\subsection{Appendix A. Deriving the Hulten approximation of Section
+2.4}\label{appendix-a.-deriving-the-hulten-approximation-of-section-2.4}}
+
+This appendix derives equation (16) from Hulten's theorem in the task
+framework of the introduction, states the conditions under which it
+holds, and gives the exact CES expression with its second-order
+correction.
+
+\hypertarget{a.1-setup}{%
+\subsubsection{A.1 Setup}\label{a.1-setup}}
+
+Markets are competitive, all technologies have constant returns, and
+there are no distortions. The final good is the numeraire. Task i is
+produced from labour and capital with unit cost \(c_{i}\)(w,
+\(R)/z(i\)), where z(i) is the productivity of task i; AI acts on the
+economy by raising z(i). With the CES aggregator (1) and A held fixed,
+cost minimisation gives the price of the final good and the cost (sales)
+shares of tasks:
+
+\[
+1 = P = \frac{1}{A}\left( \int_0^1 p(i)^{1-\sigma}\, di \right)^{\frac{1}{1-\sigma}}, \qquad p(i) = \frac{c_i(w,R)}{z(i)} \tag{A.1}
+\]
+
+\[
+s(i) \equiv \frac{p(i)\, y(i)}{Y} = \frac{\partial \ln P}{\partial \ln p(i)} = \frac{p(i)^{1-\sigma}}{\int_0^1 p(j)^{1-\sigma}\, dj} \tag{A.2}
+\]
+
+The second equality is Shephard's lemma. Within task i, let \(s_{L}(i)\)
+and \(s_{K}(i) = 1 - s_{L}(i)\) be the cost shares of labour and
+capital. Because all labour income is earned in some task, aggregate
+labour income wL is the integral of \(s_{L}(i)\) p(i) y(i) over tasks,
+so the aggregate factor shares are share-weighted averages of the
+task-level shares:
+
+\[
+s_L = \int_0^1 s(i)\, s_L(i)\, di, \qquad s_K = \int_0^1 s(i)\, s_K(i)\, di \tag{A.3}
+\]
+
+\hypertarget{a.2-first-order-hultens-theorem}{%
+\subsubsection{A.2 First order: Hulten's
+theorem}\label{a.2-first-order-hultens-theorem}}
+
+Totally differentiate (A.1) with P fixed at one. By Shephard's lemma at
+the task level, the log change in a task's unit cost is the
+cost-share-weighted log change in factor prices, with weights
+\(s_{L}(i)\) and \(s_{K}(i)\):
+
+\[
+0 = \int_0^1 s(i)\, d\ln p(i)\, di = \int_0^1 s(i)\left[ s_L(i)\, d\ln w + s_K(i)\, d\ln R - d\ln z(i) \right] di \tag{A.4}
+\]
+
+With (A.3), this becomes the dual (factor-price) measure of TFP growth:
+
+\[
+s_L\, d\ln w + s_K\, d\ln R = \int_0^1 s(i)\, d\ln z(i)\, di \;\equiv\; d\ln \text{TFP} \tag{A.5}
+\]
+
+The primal measure follows from constant returns: output equals factor
+income, \(Y =\) wL + RK, so the log change in output is the
+share-weighted sum of the log changes in factor prices and factor
+quantities. Holding factor supplies fixed,
+
+\[
+d\ln Y \big|_{K, L} = \int_0^1 s(i)\, d\ln z(i)\, di \tag{A.6}
+\]
+
+This is Hulten's (1978) theorem in the task economy. To first order, the
+aggregate effect of task-level productivity changes is their
+sales-share-weighted sum. Nothing else about the production structure
+matters at this order: not \(\sigma\), not how tasks are allocated
+between capital and labour, and not the shape of the task-level cost
+functions. With intermediate inputs the weights become Domar weights
+(sales over GDP), which can sum to more than one; in the task economy
+without intermediates they sum to one.
+
+\hypertarget{a.3-acemoglus-decomposition}{%
+\subsubsection{A.3 Acemoglu's
+decomposition}\label{a.3-acemoglus-decomposition}}
+
+Let AI reduce the unit cost of task i, at given factor prices, by the
+proportion \(\pi(i) \ge 0\), so that z(i) rises by \(\pi(i)\) log
+points. Let 𝒯 be the set of tasks exposed to AI and 𝒜 ⊆ 𝒯 the subset in
+which AI is adopted within the horizon, so that \(\pi(i) = 0\) outside
+𝒜. Define the GDP share of exposed tasks, the adopted fraction (by cost
+share) and the share-weighted average cost saving:
+
+\[
+s_{\text{exp}} = \int_{\mathcal{T}} s(i)\, di, \qquad \kappa = \frac{\int_{\mathcal{A}} s(i)\, di}{s_{\text{exp}}}, \qquad \bar\pi = \frac{\int_{\mathcal{A}} s(i)\, \pi(i)\, di}{\int_{\mathcal{A}} s(i)\, di} \tag{A.7}
+\]
+
+Substituting into (A.6) gives equation (16):
+
+\[
+\Delta \ln \text{TFP} \approx \int_0^1 s(i)\, \pi(i)\, di = s_{\text{exp}} \times \kappa \times \bar\pi \tag{A.8}
+\]
+
+Given the definitions in (A.7), the product form is an identity; the
+only approximation is the first-order step in (A.6). Each factor maps
+into something that can be measured: \(s_{\text{exp}}\) from
+occupational AI-exposure indices combined with wage-bill shares,
+\(\kappa\) from evidence on the fraction of exposed tasks for which
+adoption is profitable, and \(\bar{\pi}\) from experimental estimates of
+task-level cost savings. In Acemoglu's application, the average cost
+saving is in turn built from estimated labour-cost savings in affected
+tasks and the labour share of those tasks' costs.
+
+\hypertarget{a.4-beyond-first-order}{%
+\subsubsection{A.4 Beyond first order}\label{a.4-beyond-first-order}}
+
+For the CES aggregator the effect of non-marginal cost savings at given
+factor prices can be computed exactly. With task prices falling by the
+proportions \(\pi(i)\), (A.1) and (A.2), using the shares s(i) measured
+before the change, give
+
+\[
+\Delta \ln \text{TFP} = -\Delta \ln P = \frac{1}{\sigma-1} \ln \int_0^1 s(i)\, e^{(\sigma-1)\pi(i)}\, di \tag{A.9}
+\]
+
+A second-order expansion of the logarithm of the share-weighted mean of
+exp\(((\sigma - 1)\pi(i))\) around \(\pi = 0\) gives
+
+\[
+\Delta \ln \text{TFP} \approx \underbrace{\mathbb{E}_s[\pi]}_{\text{Hulten}} + \tfrac{1}{2}\,(\sigma-1)\, \text{Var}_s[\pi] \tag{A.10}
+\]
+
+where the mean and variance are taken with weights s(i) over all tasks,
+including the unaffected tasks with \(\pi(i) = 0\). The first term is
+(A.8). The second term is the reallocation of expenditure shares that
+drives the weak-link results of Section 2.3:
+
+\begin{itemize}
+\tightlist
+\item
+  With \(\sigma < 1\) the correction is negative. Tasks that become
+  cheaper lose expenditure share, so Hulten's formula \emph{overstates}
+  the gain. The overstatement is larger the more concentrated the cost
+  savings are, i.e.~the larger their share-weighted variance.
+\item
+  With \(\sigma > 1\) the correction is positive, because cheaper tasks
+  gain share.
+\item
+  With \(\sigma = 1\) (Cobb-Douglas, Zeira) shares are constant and
+  Hulten's formula is exact.
+\end{itemize}
+
+Baqaee and Farhi (2019) derive the general version of this result for
+arbitrary production networks: second-order terms depend on elasticities
+of substitution and on the network structure, and can be large for big
+shocks.
+
+\hypertarget{a.5-from-tfp-to-output-capital-deepening}{%
+\subsubsection{A.5 From TFP to output: capital
+deepening}\label{a.5-from-tfp-to-output-capital-deepening}}
+
+Equations (A.6) and (A.8) hold factor supplies fixed. If capital adjusts
+so that its rental rate R stays constant, as in the long run with a
+fixed interest rate, the output effect is larger. In the Cobb-Douglas
+case \(Y =\) TFP \(\cdot K^{\alpha} L^{1-\alpha}\) with
+\(\alpha = s_{K}\), constant R implies constant \(K/Y\), and
+
+\[
+d\ln Y \big|_{R,\, L} = \frac{d\ln \text{TFP}}{1 - s_K} = \frac{d\ln \text{TFP}}{s_L} \tag{A.11}
+\]
+
+With \(s_{L}\) ≈ 0.6, induced investment raises the output effect by
+roughly two-thirds relative to the TFP effect. Acemoglu (2025) likewise
+adds the induced response of capital when translating his TFP estimates
+into GDP effects.
 
 \end{document}

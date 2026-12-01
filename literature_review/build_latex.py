@@ -38,6 +38,7 @@ def sub(m):
 
 def inline_math(line):
     # special symbols first
+    line = line.replace("μ̂\\_A", r"$\hat{\mu}_A$").replace("μ̂_A", r"$\hat{\mu}_A$")
     line = line.replace("π̄", r"$\bar{\pi}$").replace("ī", r"$\bar{\imath}$")
     line = line.replace("ṅ", r"$\dot n$").replace("Ṅ", r"$\dot N$")
     line = line.replace(r"\[0, 1\]", "$[0, 1]$").replace(r"\[N − 1, N\]", "$[N - 1, N]$")
@@ -49,7 +50,7 @@ def inline_math(line):
     line = re.sub(r"([A-Za-z0-9]+)\^\(([^)]*)\)", lambda m: "$%s^{%s}$" % (m.group(1), tex_atom(m.group(2).replace("−", "-"))), line)
     line = re.sub(r"([A-Za-z0-9]+)\^([0-9]+|[%s])" % GREEK_CHARS, lambda m: "$%s^{%s}$" % (m.group(1), tex_atom(m.group(2))), line)
     # subscripted symbols written as gamma\_K(i), s\_exp, X\_A
-    line = re.sub(r"(?<![\\$A-Za-z])([A-Za-z%s]{1,2})\\_(\{?[A-Za-z0-9]+\}?)(\([a-zA-Z%s]\))?" % (GREEK_CHARS, GREEK_CHARS),
+    line = re.sub(r"(?<![\\$A-Za-z])([A-Za-z%s]{1,2})\\?_(\{?[A-Za-z0-9]+\}?)(\([a-zA-Z%s]\))?" % (GREEK_CHARS, GREEK_CHARS),
                   sub, line)
     # remaining Greek letters and math operators outside $...$
     parts = re.split(r"(\$[^$]*\$)", line)
@@ -129,6 +130,11 @@ HEADER = r"""
 \newunicodechar{∈}{\ensuremath{\in}}
 \newunicodechar{≡}{\ensuremath{\equiv}}
 \newunicodechar{·}{\ensuremath{\cdot}}
+\newunicodechar{≈}{\ensuremath{\approx}}
+\newunicodechar{∫}{\ensuremath{\int}}
+\newunicodechar{⊆}{\ensuremath{\subseteq}}
+\newunicodechar{𝒯}{\ensuremath{\mathcal{T}}}
+\newunicodechar{𝒜}{\ensuremath{\mathcal{A}}}
 \usepackage{microtype}
 \usepackage{booktabs}
 \setlength{\parskip}{0.4em}
