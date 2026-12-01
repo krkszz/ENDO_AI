@@ -1,0 +1,500 @@
+# Task-Based Models of the AI Transition: A Literature Review
+
+Dec 1, 2026 · Martin
+
+## Introduction and common notation
+
+The task-based approach has become the workhorse for modelling the macroeconomics of AI. Its central idea: technology does not augment factors uniformly; it reallocates *tasks* between labour and machines. This review traces how that idea evolved, in five strands:
+
+1. the static and dynamic foundations (Zeira; Acemoglu and Restrepo);
+2. its embedding in growth theory, where the Baumol bottleneck becomes the central force;
+3. models of the transition to AGI, where (almost) all tasks become automatable;
+4. compute-based integrated models that tie the automation frontier to AI inputs;
+5. distribution, demand and policy.
+
+A final section collects the open questions.
+
+To make the extensions comparable, every model is written in one notation. Where an original paper uses different symbols, the mapping is noted in the text. Time subscripts are dropped when they are not needed.
+
+**Tasks and aggregation.** A unit measure of tasks i ∈ \[0, 1\] (or a shifting interval \[N − 1, N\] when new tasks are created) is combined with constant elasticity σ:
+
+```math
+Y = A \left( \int_0^1 y(i)^{\frac{\sigma-1}{\sigma}} \, di \right)^{\frac{\sigma}{\sigma-1}}, \qquad \rho \equiv \frac{\sigma-1}{\sigma}
+```
+
+σ < 1 (ρ < 0) means tasks are gross complements ("weak links"); σ → 1 gives the Cobb-Douglas case.
+
+**Task technology.** Each task can be produced by labour and, if it is technically automatable, by capital or AI:
+
+```math
+y(i) = \begin{cases} \gamma_K(i)\, k(i) + \gamma_L(i)\, \ell(i) & \text{if } i \le I \quad \text{(automatable)} \\ \gamma_L(i)\, \ell(i) & \text{if } i > I \end{cases}
+```
+
+I is the **automation frontier**, and β ≡ I − (N − 1) is the share of tasks that are automatable (β = I on \[0, 1\]).
+
+**Allocation.** Cost minimisation assigns an automatable task to capital if and only if capital is the cheaper way to produce it:
+
+```math
+\frac{R}{\gamma_K(i)} < \frac{w}{\gamma_L(i)}
+```
+
+**Ideas.** Where technology is endogenous, ideas follow a semi-endogenous law of motion with research input X\_A:
+
+```math
+\dot A = \theta\, A^{\phi} X_A^{\lambda}, \qquad \psi \equiv \frac{\lambda}{1-\phi}
+```
+
+ψ, the **returns to research**, is the key parameter for whether automating research can produce explosive growth.
+
+| Symbol | Meaning |
+| --- | --- |
+| Y, A | Output; productivity (TFP) or stock of ideas |
+| i, y(i) | Task index; output of task i |
+| σ, ρ | Elasticity of substitution between tasks; ρ = (σ − 1)/σ |
+| K, L | Capital (incl. AI capital where not separated); labour |
+| k(i), ℓ(i) | Capital and labour used in task i |
+| γ\_K(i), γ\_L(i) | Task-specific productivity of capital and labour |
+| I, N | Automation frontier; frontier of task creation (newest task) |
+| β | Share of tasks automatable (or automated) |
+| w, R, r | Wage; rental rate of capital; real interest rate |
+| s\_L, s\_K | Labour and capital share of income |
+| Q, p\_Q | Compute (AI input); price of compute |
+| C\_eff = H · S | Effective compute: hardware times software efficiency |
+| θ, φ, λ, ψ | Research productivity; knowledge spillover; duplication; returns to research ψ = λ/(1 − φ) |
+| Φ(i) | Distribution of tasks over complexity (Korinek and Suh) |
+| g\_x | Growth rate of x |
+| ϱ, ν | Rate of time preference; inverse elasticity of intertemporal substitution (CRRA) |
+
+## 1. Foundations: tasks as the unit of production
+
+The foundational result is that automation acts through the *extensive* margin of tasks. It raises the capital share and can lower wages, which a factor-augmenting production function cannot produce with σ < 1.
+
+### 1.1 Zeira (1998): automation in a Cobb-Douglas task economy
+
+Zeira's economy is the σ = 1 special case of the common framework. With equal task weights, a share β of tasks produced by capital and capital and labour spread evenly over their tasks (k(i) = K/β, ℓ(i) = L/(1 − β)), output is
+
+```math
+\ln Y = \ln A + \int_0^1 \ln y(i)\, di \quad \Rightarrow \quad Y = A \left(\frac{K}{\beta}\right)^{\beta} \left(\frac{L}{1-\beta}\right)^{1-\beta}
+```
+
+The automation share β *is* the capital share: s\_K = β. Two implications carry through the later literature:
+
+- **Automation is capital deepening in disguise.** A rise in β raises output per worker by increasing the exponent on capital, not by raising A.
+- **Growth requires either β to keep rising or A to grow.** With β constant, the model collapses to a neoclassical growth model.
+
+### 1.2 Autor, Levy and Murnane (2003); Acemoglu and Autor (2011): tasks, skills and comparative advantage
+
+The labour-economics literature split labour by skill and assigned tasks by comparative advantage. With skill groups g ∈ {Low, Medium, High} whose productivities γ\_g(i) satisfy log-supermodularity, the task space is partitioned by thresholds I\_L < I\_H, at which adjacent groups are indifferent:
+
+```math
+\frac{w_L}{\gamma_L(I_L)} = \frac{w_M}{\gamma_M(I_L)}, \qquad \frac{w_M}{\gamma_M(I_H)} = \frac{w_H}{\gamma_H(I_H)}
+```
+
+Routine-biased technical change automates tasks in the middle of the range, *within* a skill group's interval. That group is displaced to tasks where its comparative advantage is weaker, and its relative wage falls. This explains job polarisation and real-wage declines, which canonical skill-biased technical change cannot. The relevant object for wages is not a factor-augmenting parameter but **which tasks** a technology takes over.
+
+### 1.3 Acemoglu and Restrepo (2018): automation versus new tasks
+
+Acemoglu and Restrepo turn this into a macro framework with general σ, capital accumulation and endogenous technology. Tasks lie on \[N − 1, N\]. Tasks below I are automatable; labour's productivity γ\_L(i) rises in i (labour has a comparative advantage in newer tasks), and γ\_K(i) = 1. When automatable tasks are produced by capital, the common framework gives the reduced form
+
+```math
+Y = \left[ (I - N + 1)^{\frac{1}{\sigma}} K^{\frac{\sigma-1}{\sigma}} + \Gamma(N,I)^{\frac{1}{\sigma}} L^{\frac{\sigma-1}{\sigma}} \right]^{\frac{\sigma}{\sigma-1}}, \qquad \Gamma(N,I) \equiv \int_I^N \gamma_L(i)^{\sigma-1} \, di
+```
+
+This is a CES whose **share parameters are endogenous**: they are set by the task frontiers I and N, not by fixed technology. The labour share is
+
+```math
+s_L = \frac{\Gamma(N,I)\, w^{1-\sigma}}{(I-N+1)\, R^{1-\sigma} + \Gamma(N,I)\, w^{1-\sigma}}
+```
+
+The comparative statics define the vocabulary of the field:
+
+- **Displacement effect.** A rise in I removes tasks from labour. It lowers s\_L for any σ, and it can lower w.
+- **Productivity effect.** Automation lowers costs on the tasks it takes over, which raises the demand for labour in the remaining tasks. The effect is large only if capital is much cheaper than labour on the marginal task, R/γ\_K(I) ≪ w/γ\_L(I). "So-so" automation (costs barely below the wage) displaces without raising productivity much.
+- **Reinstatement effect.** A rise in N creates new labour-intensive tasks and raises s\_L.
+
+In the dynamic version, research is directed either to automation (raising I) or to new tasks (raising N). Writing n ≡ N − I for the measure of tasks left to labour, the stabilising force is that automation lowers the effective cost of labour, which makes further automation less profitable and new tasks more profitable. A **balanced growth path** with constant n and constant factor shares then exists and is stable. If capital becomes cheap enough relative to labour, however, the stable outcome is full automation, n → 0. This boundary case is where the AI literature of Sections 2–4 begins.
+
+## 2. AI as automation in growth models: the Baumol bottleneck
+
+Once automation is embedded in growth theory, the central result is that with σ < 1, growth is governed by the tasks that are *hard* to improve, not by those AI does well. This "weak links" logic explains both the historical constancy of growth and factor shares, and why even rapid AI progress may raise growth only slowly.
+
+### 2.1 Aghion, Jones and Jones (2019): automation of goods production
+
+Aghion, Jones and Jones model AI as the latest stage of a long automation process. With σ < 1, a share β of tasks done by capital and inputs spread evenly, the common framework gives
+
+```math
+Y = A\left[\beta^{1-\rho} K^{\rho} + (1-\beta)^{1-\rho} L^{\rho}\right]^{1/\rho} = A\left[(B K)^{\rho} + (C L)^{\rho}\right]^{1/\rho}, \qquad B \equiv \beta^{\frac{1-\rho}{\rho}},\; C \equiv (1-\beta)^{\frac{1-\rho}{\rho}}
+```
+
+This is the Zeira economy of Section 1.1 for general σ. The rewriting yields the paper's key insight. Because ρ < 0, a rise in β *lowers* B and *raises* C. Automation is therefore observationally equivalent to **labour-augmenting** technical change, with growth rate
+
+```math
+g_C = -\frac{1-\rho}{\rho}\, g_{1-\beta} > 0 \quad \text{when } 1-\beta \text{ shrinks}
+```
+
+If the non-automated share 1 − β shrinks at a constant rate, the economy has an asymptotic balanced growth path with a constant capital share. The capital share
+
+```math
+s_K = \frac{(BK)^{\rho}}{(BK)^{\rho} + (CL)^{\rho}}
+```
+
+need not rise: tasks that are automated become cheap and lose their share of expenditure (Baumol's cost disease). Continuous automation can thus be reconciled with the Kaldor facts. The flip side is the Baumol bottleneck: for fixed β < 1, letting K → ∞ gives Y → A·C·L. Output is bounded by the labour-performed tasks, and growth requires automating an ever-larger share of them.
+
+### 2.2 Aghion, Jones and Jones (2019): automation of idea production
+
+The same structure applied to research gives the conditions for growth explosions. Let research combine automated and non-automated research tasks in Cobb-Douglas fashion, with a share β\_A automated, and let goods be Y = A K^α L^(1−α):
+
+```math
+\dot A = \theta\, A^{\phi} \left(K^{\beta_A} L_A^{1-\beta_A}\right)^{\lambda}
+```
+
+On a balanced growth path, g\_K = g\_Y = g\_A/(1 − α) + n. Solving the idea equation for a constant g\_A gives
+
+```math
+g_A = \frac{\lambda n}{1 - \phi - \lambda \beta_A / (1-\alpha)}
+```
+
+Three regimes follow:
+
+- **β\_A = 0** gives the Jones (1995) result g\_A = ψ·n, with ψ = λ/(1 − φ) as defined in the introduction.
+- **Partial automation** raises growth by reducing the denominator, but growth is still pinned down by population growth.
+- **When the denominator reaches zero**, i.e. φ + λβ\_A/(1 − α) ≥ 1, there is no balanced growth path. Growth accelerates without bound, and with full automation (β\_A = 1) and φ + λ/(1 − α) > 1 output becomes infinite in finite time, a "Type II" singularity.
+
+The singularity can be stopped by a remaining weak link. If even one essential research task cannot be automated, research is again bounded by labour, as in Section 2.1.
+
+### 2.3 Jones and Tonetti (2026): weak links and growth accounting
+
+Jones and Tonetti calibrate this logic and produce the most detailed quantitative estimate to date. Their key modelling change concerns *where* the gains from automation come from. In each task, human productivity γ\_L(i) grows slowly while machine productivity γ\_K(i) grows fast. A task is switched to machines exactly when the unit costs are equal, so the switch itself produces no level gain. The gain comes from the faster productivity growth of the machine afterwards.
+
+With task prices p(i) = min{w/γ\_L(i), R/γ\_K(i)}, cost shares and aggregate TFP growth follow from the common framework (a Hulten-type identity):
+
+```math
+s(i) = \frac{p(i)^{1-\sigma}}{\int_0^1 p(j)^{1-\sigma}\, dj}, \qquad g_{\text{TFP}} = -\int_0^1 s(i)\, g_{p(i)} \, di
+```
+
+With σ < 1, tasks whose prices fall quickly (automated tasks) lose cost share. The expenditure share of the automated set,
+
+```math
+s_{\text{auto}} = \frac{\int_0^{\beta} p(i)^{1-\sigma}\, di}{\int_0^1 p(i)^{1-\sigma}\, di}
+```
+
+shrinks as machine productivity improves. Aggregate growth stays close to the growth of the slowly improving (human) tasks unless β rises fast enough to offset the shrinking share.
+
+Their US growth accounting attributes about half of past growth to automation. Projecting forward with an endogenous automation process, growth accelerates over the next 75 years, but slowly. In their simulation GDP in 2060 is only about 19% above the no-acceleration path, mainly because of weak links. Large gains require the vast majority of weak links to be automated away; Jones (2026, JEP) adds that weak links may slow the benefits while speeding up the risks.
+
+### 2.4 Acemoglu (2025): the Hulten benchmark for near-term effects
+
+Acemoglu applies the same accounting to the near term. If AI's microeconomic effect is a cost saving π(i) on a set of tasks, Hulten's theorem gives, to first order,
+
+```math
+\Delta \ln \text{TFP} \approx \int_0^1 s(i)\, \pi(i)\, di \approx s_{\text{exp}} \times \kappa \times \bar{\pi}
+```
+
+The three factors are the GDP share of AI-exposed tasks s\_exp, the fraction of those that are profitably automated or augmented within the horizon κ, and the average cost saving π̄.
+
+With existing task-level evidence he obtains TFP gains of at most 0.71% over ten years. Adjusting for "hard" tasks without objective success measures, the gain falls below 0.53%. Within this literature, the paper is the benchmark for *marginal* changes. Its limits are equally clear: the first-order approximation ignores the shifts in cost shares of Section 2.3 (which reduce gains further when σ < 1), and it excludes new tasks and automated research (Section 2.2), which drive the large-effect scenarios.
+
+## 3. The transition to AGI: when (almost) all tasks are automatable
+
+The AGI literature asks what happens as the automation frontier approaches the whole task space. The answer hinges on whether a set of tasks remains that machines cannot do, or cannot do cheaply. If it does, labour stays scarce and wages can keep rising. If it does not, wages are capped by the cost of compute and growth is driven by compute itself.
+
+### 3.1 Korinek and Suh (2024): the race between automation and capital accumulation
+
+Korinek and Suh order tasks by complexity, naturally measured as the compute a machine needs to perform them. Let Φ(i) be the measure of tasks of complexity at most i. An automation index I\_t, growing exogenously in line with Moore's-law-type regularities, makes all tasks with i ≤ I\_t automatable, so the automatable share is
+
+```math
+\beta_t = \Phi(I_t)
+```
+
+The mechanism is transparent in the σ = 1 (Zeira) version of the common framework. With k(i) = K/β and ℓ(i) = L/(1 − β) as in Section 1.1, the wage is
+
+```math
+w = \frac{\partial Y}{\partial L} = (1-\beta)\frac{Y}{L} = A\left[\frac{k(i)}{\ell(i)}\right]^{\beta} = A\left[\frac{K/\beta}{L/(1-\beta)}\right]^{\beta}
+```
+
+Wages depend on capital per automated task relative to labour per human task. Automation crowds labour into a shrinking set of tasks (ℓ(i) rises), while capital accumulation spreads capital over a growing set. Wages rise if capital accumulation wins this race and fall if automation outpaces it, which can happen even before full automation.
+
+The long-run outcome depends on the shape of Φ:
+
+- **Unbounded complexity with a thick tail.** 1 − Φ(I\_t) shrinks slowly enough that capital accumulation keeps k(i)/ℓ(i) rising. There is always enough work for humans, and wages can rise forever.
+- **Bounded human complexity** (Φ(ī) = 1 for some ī). Once I\_t ≥ ī, β = 1 and labour becomes a perfect substitute for capital in every task. Wages collapse to the machine-cost level, as in Section 3.2.
+
+The paper's contribution is to turn the AGI question into a question about the *distribution* of task complexity and the *speed* of the frontier relative to capital accumulation.
+
+### 3.2 Restrepo (2025): bottleneck work and compute-driven growth
+
+Restrepo defines AGI economically. Every type of work ω ∈ Ω can be produced by compute, with a requirement α(ω) < ∞ of compute per unit of work. In the common notation, compute Q plays the role of K, α(ω) = 1/γ\_K(ω), and the automation frontier covers the whole task space (I = 1). Within each work type, humans and compute are perfect substitutes:
+
+```math
+X(\omega) = \ell(\omega) + \frac{Q(\omega)}{\alpha(\omega)}, \qquad Y = F\big(\{X(\omega)\}_{\omega \in \Omega}\big), \; F \text{ CRS}
+```
+
+Work ω is a **bottleneck** if output cannot grow without bound unless X(ω) grows without bound. Work that is non-essential for unhindered growth is **accessory** (supplementary). Bottleneck tasks are the weak links of Section 2 in a general form.
+
+As compute grows:
+
+- every bottleneck task is eventually produced by compute;
+- some accessory work may be left to humans indefinitely;
+- output becomes linear in compute and labour, and its growth rate is pinned down by compute.
+
+```math
+Y_t \approx a_Q\, Q_t + a_L\, L \quad \Rightarrow \quad g_Y \to g_Q
+```
+
+Wages are capped by the compute cost of replicating human work: in any work type where compute is used,
+
+```math
+w(\omega) \le \alpha(\omega)\, p_Q
+```
+
+Wages therefore decouple from GDP: they no longer rise with output, only with the cost of the compute that could replace a worker. Restrepo shows nonetheless that, under his assumptions, mean wages in the post-AGI economy exceed pre-AGI wages. Bara (2025) adds Moravec's paradox: if physical bottleneck tasks have high enough compute requirements relative to available compute, they stay with humans over long horizons, which reintroduces the Korinek–Suh race for physical work.
+
+### 3.3 Trammell and Korinek (2023): a taxonomy of growth under transformative AI
+
+Trammell and Korinek organise the literature by *where* AI substitutes for labour. A stylised version shows the three cases in the common notation.
+
+**(a) AI as a perfect substitute for labour in production.** If AI labour X is produced from capital at a constant rate, X = κ\_X K\_X:
+
+```math
+Y = A\,K^{\alpha}\,(L + X)^{1-\alpha} \;\xrightarrow{X \gg L}\; Y \propto A\,K
+```
+
+The economy becomes an AK model. Growth jumps to a permanently higher rate set by the saving rate and the productivity of capital (a "Type I" growth increase), and the labour share tends to zero.
+
+**(b) AI as a substitute for researchers.** This is the idea-automation case of Section 2.2: explosive growth if φ + λ/(1 − α) > 1 with full automation of research.
+
+**(c) Task replacement.** This is the σ < 1 case of Sections 2.1 and 2.3. Whether growth explodes depends on whether the share of non-automated tasks goes to zero, and how fast.
+
+The taxonomy makes explicit that the same AI capability produces very different macro outcomes depending on σ, on whether research is automated, and on ψ. These are exactly the parameters on which the quantitative models of Section 4 disagree.
+
+## 4. Compute-based integrated models
+
+The models in this section endogenise the automation frontier by tying it to measurable AI inputs: compute, hardware and software efficiency. They replace the exogenous index I\_t of Sections 1–3 with an accumulation process. The key outcome parameters become returns to research (ψ) in hardware and software, physical limits, and how much compute is needed to automate a task.
+
+### 4.1 Davidson (2021): accumulable researchers and the return of the ideas feedback
+
+Davidson's argument starts from the observation that pre-modern growth was driven by an ideas–population feedback: more ideas allowed more people, who produced more ideas. The demographic transition broke this loop. AI that substitutes for researchers restores it, because AI researchers can be accumulated like capital. In the common notation, with AI research labour X\_A = κ\_X K\_A:
+
+```math
+\dot A = \theta\, A^{\phi}\, (L_A + X_A)^{\lambda}, \qquad X_A = \kappa_X K_A, \qquad K_A \propto Y \propto A^{\frac{1}{1-\alpha}}
+```
+
+When X\_A ≫ L\_A this is the full-automation case of Section 2.2. Growth is explosive if and only if
+
+```math
+\phi + \frac{\lambda}{1-\alpha} > 1 \quad \Longleftrightarrow \quad \psi > 1-\alpha
+```
+
+So when AI researchers are financed out of output, explosive growth requires only that returns to research exceed one minus the capital share, a much weaker condition than ψ > 1. Davidson concludes that explosive growth is plausible if AI becomes a close enough substitute for human labour in both goods and research, and that the main counter-arguments are bottleneck tasks (σ < 1) and physical limits.
+
+### 4.2 Effective compute and the software intelligence explosion
+
+The compute-based literature splits AI capability into hardware H (FLOP per dollar or per second) and software efficiency S (effective FLOP per physical FLOP), with effective compute
+
+```math
+C_{\text{eff}} = H \cdot S
+```
+
+If AI research is itself performed by AI, the research input for software scales with effective compute. With hardware held fixed:
+
+```math
+\dot S = \theta_S\, S^{\phi_S}\, \big(H S\big)^{\lambda_S} \quad \Rightarrow \quad \frac{\dot S}{S} \propto S^{\phi_S + \lambda_S - 1}, \qquad \psi_S \equiv \frac{\lambda_S}{1-\phi_S}
+```
+
+Software progress accelerates (a "software intelligence explosion") if and only if φ\_S + λ\_S > 1, i.e. ψ\_S > 1. Unlike Section 4.1, this condition needs no capital accumulation: the loop runs within the existing hardware stock. It can be stopped by two forces:
+
+- **Compute for experiments**, which scales with H rather than H · S, and so acts as a weak link inside the research process;
+- **Diminishing returns** as software approaches physical or algorithmic limits.
+
+Erdil and Besiroglu (2023) review the arguments for and against explosive growth from AI automation in this framework. Direct evidence on ψ\_S is scarce, and plausible values straddle the threshold of one, so the question cannot be settled from current data.
+
+### 4.3 GATE (Epoch AI, 2025): an integrated assessment model
+
+GATE brings together three ingredients for the first time: a compute-based model of AI development, an AI automation framework, and a semi-endogenous growth model with endogenous investment. In the common notation, the main blocks are as follows.
+
+**AI development.** The cost of one effective FLOP is 1/(H · S). Hardware and software evolve by semi-endogenous R&D, with ceilings:
+
+```math
+\frac{\dot H}{H} = \theta_H\, H^{\phi_H - 1}\, \big(I_H^{RD}\big)^{\lambda_H}\, \Lambda_H(H), \qquad \frac{\dot S}{S} = \theta_S\, S^{\phi_S - 1}\, \big(I_S^{RD}\big)^{\lambda_S}\, \Lambda_S(S)
+```
+
+```math
+\Lambda_H(H) = \frac{\log H^{\max} - \log H}{\log H^{\max} - \log H_0}
+```
+
+GATE's own spillover parameter corresponds to 1 − φ in our notation; Λ\_S is defined analogously to Λ\_H. Software gains apply to the whole existing compute stock, while hardware gains only apply to new compute.
+
+**Training and the automation frontier.** The largest training run C\_T accumulates training compute D, dC\_T/dt = D. The automated share of tasks rises log-linearly in effective training compute between two thresholds: the compute T needed for full automation, and a "FLOP gap" Δ of orders of magnitude below it:
+
+```math
+\beta(C) = \begin{cases} \beta_0 & C \le T/10^{\Delta} \\ \beta_0 + (1-\beta_0)\, \dfrac{\log C - \log(T/10^{\Delta})}{\Delta \log 10} & T/10^{\Delta} < C \le T \\ 1 & C > T \end{cases}
+```
+
+This is the Korinek–Suh distribution Φ of Section 3.1, made concrete: task complexity is uniform in log compute over a range of Δ orders of magnitude.
+
+**Macroeconomy.** A Ramsey planner maximises the present value of consumption. It chooses saving, investment in non-AI capital, investment in compute, and hardware and software R&D. Production has constant returns over a gradually automated labour composite, accumulable capital and a non-accumulable factor. Compute investment faces convex adjustment costs, and compute depreciates at about 30% per year.
+
+GATE is the closest the literature comes to a full integrated assessment model. Its limits are those of a planner solution: no market structure for AI labs, no distinction between private and social returns to AI R&D, and no expectations-driven investment dynamics under uncertainty.
+
+## 5. Distribution, demand and policy
+
+The models of Sections 2–4 are supply-side and mostly representative-agent. This strand adds three things: who owns the gains (the return to wealth), whether the direction of innovation is chosen privately, and whether demand can keep up with automated supply. Each of these can slow or redistribute the transition, even when the technology is available.
+
+### 5.1 Moll, Rachel and Restrepo (2022): automation and the return to wealth
+
+Moll, Rachel and Restrepo show that automation raises inequality through capital income, not only through wages. The mechanism lies in the supply of capital. In a Ramsey economy with infinitely lived households, capital supply is perfectly elastic at r = ϱ + νg, so automation cannot raise the long-run return. With finite lives (perpetual youth) or idiosyncratic risk, household wealth supply W^s(r) slopes upward. Equilibrium is then
+
+```math
+W^{s}(r) = K^{d}(r;\, \beta), \qquad \frac{\partial K^{d}}{\partial \beta} > 0 \;\Rightarrow\; \frac{d r^{*}}{d \beta} > 0
+```
+
+The unit-cost (factor-price frontier) condition of the common framework shows what this means for wages:
+
+```math
+s_L\, d\ln w + s_K\, d\ln R = d\ln \text{TFP}_{\text{auto}}
+```
+
+Any rise in the return to capital R absorbs part of the productivity gain from automation, so wages rise less, or stagnate, even though output grows. Returns to wealth rise, which widens the income and wealth distribution at the top. Automation accounts for part of the observed trends in US income and wealth inequality.
+
+### 5.2 Hémous and Olsen (2022): directed automation
+
+Hémous and Olsen endogenise the *direction* of innovation between automation (raising I) and horizontal innovation (new products that use labour). The incentive to automate rises with the wage of the labour it replaces:
+
+```math
+V_I \propto \left(\frac{w}{\gamma_L} - \frac{R}{\gamma_K}\right) \times \text{(market size)}, \qquad \frac{\partial V_I}{\partial w} > 0
+```
+
+As an economy grows and low-skill wages rise, innovation shifts towards automation. The labour share falls and the skill premium rises after a delay, which matches the post-1980 pattern. This mechanism is the private-sector counterpart of the stabilising force in Acemoglu and Restrepo (Section 1.3). It cuts both ways for AI: high wages pull AI R&D towards labour-replacing applications.
+
+### 5.3 Demand bottlenecks: Rungcharoenkitkul (2026); Fornaro and Wolf (2026)
+
+Two recent papers argue that automated supply may outrun demand.
+
+**Rungcharoenkitkul (2026, BIS)** models innovators who earn temporary markups on consumer products. Research is therefore financed out of consumer spending, while its cost scales with output. With μ the consumption rate (consumption per unit of GDP), ε the demand elasticity, η\_x the research cost and d\_x the rate at which rents become obsolete, the arrival rate of innovations in sector x ∈ {A (AI), H (human)} is
+
+```math
+\iota_x(\mu) = \max\left\{0,\; \frac{\mu}{\varepsilon\, \eta_x} - (\varrho + d_x)\right\}, \qquad \hat\mu_x = \varepsilon\, \eta_x\, (\varrho + d_x)
+```
+
+Automation raises the investment share and lowers μ. Once μ falls to the AI entry threshold μ̂\_A, AI innovation stops: transformative AI may carry the seed of its own slowdown. With an automated task share β (ϕ in the paper), trend growth is
+
+```math
+g = \frac{\beta}{1-\beta}\, g_A + g_H, \qquad r^{*} = \varrho + g \;\text{ (log utility)}
+```
+
+In the central scenario, the labour task share stalls at about 48% (from 60%), and the natural rate ends about half a percentage point below its pre-AI level. Because the consumption *rate* drives entry, redistribution between households does not restore growth, whereas research subsidies can.
+
+**Fornaro and Wolf (2026)** add nominal rigidities. Automation lowers the labour share. Because workers spend most of their income, aggregate demand can fall, producing a slump with higher unemployment even as potential output rises. Over the medium run the natural rate falls, possibly into a liquidity trap. Expansionary monetary policy can turn an "AI slump" into an "AI boom", but it faces a worse employment–inflation trade-off: real wages must fall, and with sticky nominal wages that happens through higher prices. Employment subsidies or labour-tax cuts complement monetary policy by lowering labour costs and supporting workers' income.
+
+The two papers reach opposite conclusions on redistribution. In Rungcharoenkitkul it is ineffective because only the aggregate consumption rate matters for innovation; in Fornaro and Wolf, supporting workers' income is part of the policy response because demand depends on who receives income. An earlier version of the demand-side argument is Gries and Naudé (2018).
+
+### 5.4 Farboodi, Koh and Xia (2026): data and the automation frontier
+
+Farboodi, Koh and Xia endogenise the frontier through **data**. Data is task-specific, accumulates as a by-product of production, and spills over across tasks. It plays a dual role: it raises the productivity of tasks that are already automated, γ\_K(i) for i ≤ I, and it pushes out the frontier I itself. In the common notation, schematically:
+
+```math
+\dot I = f\big(\mathcal{D}\big), \qquad \gamma_K(i) = g\big(\mathcal{D}_i\big), \qquad \dot{\mathcal{D}} \propto \text{activity in automated tasks}
+```
+
+Automation remains slow in the long run, with labour's task share declining gradually. Because data is a by-product with spillovers, the equilibrium is inefficient, and a planner would steer data accumulation. The paper is one of the few to give the automation frontier its own accumulation equation, outside the compute-based literature.
+
+## 6. Open questions
+
+The models in Sections 1–5 differ less in structure than in a handful of parameters and modelling choices, and these are exactly the points where evidence is thinnest. The table summarises where each model stands; the subsections discuss the open questions.
+
+| Model | σ between tasks | Automation frontier | Research automated | Physical limits | Closure |
+| --- | --- | --- | --- | --- | --- |
+| Zeira (1998) | 1 | Exogenous β | No | None | Static / growth |
+| Acemoglu & Restrepo (2018) | General | Directed R&D on I and N | No | None | Competitive, BGP |
+| Aghion, Jones & Jones (2019) | < 1 | Exogenous β\_t | Yes (β\_A) | None | Growth model |
+| Jones & Tonetti (2026) | < 1 | Endogenous, calibrated | Yes | None | Calibrated growth accounting |
+| Acemoglu (2025) | General (first order) | Evidence on exposure | No | None | Hulten approximation |
+| Korinek & Suh (2024) | General | Exogenous I\_t over Φ | No | None | Competitive |
+| Restrepo (2025) | Bottleneck vs accessory | All work (AGI) | Implicit | Compute supply | Long-run limit |
+| Davidson (2021) | Close to 1 or > 1 | Implicit | Yes | Discussed | Semi-endogenous growth |
+| GATE (2025) | < 1 | Effective training compute | Via H, S R&D | Ceilings, adjustment costs | Ramsey planner |
+| Moll, Rachel & Restrepo (2022) | General | Exogenous | No | None | Heterogeneous agents |
+| Rungcharoenkitkul (2026) | Product-level ε | Innovation entry | Yes | None | Demand-constrained growth |
+| Fornaro & Wolf (2026) | General | Exogenous | No | None | New Keynesian |
+
+### 6.1 How large is σ?
+
+Almost every quantitative conclusion depends on the elasticity of substitution between tasks. The Baumol bound of Section 2.1 makes this explicit. With a share 1 − β of tasks left to labour and unlimited capital,
+
+```math
+\lim_{K \to \infty} Y = A\, (1-\beta)^{\frac{1}{\sigma-1}}\, L
+```
+
+With 1% of tasks left to labour, this bound is 10^4 times the output of labour alone for σ = 0.5, but 10^10 times for σ = 0.8. Slow, weak-link transitions (Jones and Tonetti) and explosive ones (Davidson) can thus come from the same model with different σ. Aggregate capital–labour elasticities are mostly estimated below one, but the relevant object is the elasticity between *tasks*, possibly varying over the task space and over time. It is not identified by existing aggregate data.
+
+### 6.2 What moves the automation frontier?
+
+The frontier I is exogenous in most papers (Zeira, Aghion–Jones–Jones, Korinek–Suh, Moll–Rachel–Restrepo). Four endogenisations now compete:
+
+- directed R&D (Acemoglu and Restrepo; Hémous and Olsen);
+- effective training compute (GATE);
+- data accumulation (Farboodi, Koh and Xia);
+- innovation entry under demand constraints (Rungcharoenkitkul).
+
+The central unknown is the mapping from AI inputs to tasks, i.e. the distribution Φ over compute or complexity. In GATE this is two parameters (the compute T for full automation and the FLOP gap Δ), but little evidence disciplines them, and benchmarks of model capability do not translate directly into task shares.
+
+### 6.3 Will new tasks keep coming?
+
+Acemoglu and Restrepo's stabilising force is new labour-intensive tasks. Labour's task range evolves as
+
+```math
+\dot n = \dot N - \dot I
+```
+
+The AGI models of Section 3 mostly hold the task space fixed and let I approach its upper bound, so ṅ < 0 by construction. Whether AI also raises Ṅ is largely unmodelled. Restrepo's "accessory work" is a partial answer: humans keep tasks that are non-essential for growth, at wages capped by compute costs. A model in which AI both automates existing tasks and creates new human tasks, with endogenous rates for both, is still missing.
+
+### 6.4 Physical versus cognitive tasks, and the new scarce factors
+
+Most models treat all tasks alike, but automation of cognitive tasks is far ahead of physical ones (Moravec's paradox). If physical bottleneck tasks need much more compute, or need robotics capital with its own cost dynamics, they become the long-lived weak links (Bara, 2025). In the AGI limit, growth is pinned down by the growth of compute, g\_Y → g\_Q (Restrepo). This shifts the question to the supply of compute: chips, energy and the physical capital that produces them. Only GATE has physical ceilings and adjustment costs, and their parameters are speculative.
+
+### 6.5 Returns to research, ψ and ψ\_S
+
+Whether automated research produces explosive growth depends on φ + λ/(1 − α) > 1 for general ideas, and ψ\_S > 1 for AI software. Plausible values of both straddle the threshold. Two mechanisms are rarely modelled explicitly:
+
+- **Experimental compute as a weak link.** Research progress may require compute that scales with H rather than H · S.
+- **Ideas getting harder to find** at a rate that itself depends on AI.
+
+### 6.6 Expectations, finance and market structure
+
+Most transition models are solved as planner problems (GATE) or under perfect foresight. Four features of the actual transition are largely missing:
+
+- **Uncertainty** about whether and when capabilities arrive, with option value and risk premia;
+- **Private versus social returns** to AI R&D under imperfect appropriability and concentrated market structure;
+- **Financial frictions** in a capital-intensive investment boom;
+- **The real interest rate as a signal.** In Euler-equation models, expected AI growth raises r\* before growth itself accelerates; in demand-constrained models (Section 5.3), it may lower it.
+
+The sign of the effect on r\* is thus model-dependent, and it is one of the few predictions that can be tested before the transition is complete.
+
+### 6.7 Measurement
+
+Acemoglu's Hulten approximation is exact only for marginal changes. For large, non-marginal changes with σ < 1, second-order terms reduce measured gains (Section 2.3). New goods and quality change, on the other hand, may be missed by GDP altogether. As a result, task-based predictions for the near term (small) and the long run (potentially very large) are not easily compared with the same national-accounts data.
+
+## References
+
+- Acemoglu, D. (2025). [The simple macroeconomics of AI](https://www.nber.org/papers/w32487). *Economic Policy* 40(121), 13–58.
+- Acemoglu, D. and Autor, D. (2011). Skills, tasks and technologies: implications for employment and earnings. *Handbook of Labor Economics* 4B, 1043–1171.
+- Acemoglu, D. and Restrepo, P. (2018). [The race between man and machine: implications of technology for growth, factor shares, and employment](https://www.aeaweb.org/doi/10.1257/aer.20160696). *American Economic Review* 108(6), 1488–1542.
+- Aghion, P., Jones, B. F. and Jones, C. I. (2019). [Artificial intelligence and economic growth](https://www.nber.org/papers/w23928). In Agrawal, Gans and Goldfarb (eds.), *The Economics of Artificial Intelligence: An Agenda*, University of Chicago Press.
+- Autor, D., Levy, F. and Murnane, R. (2003). The skill content of recent technological change: an empirical exploration. *Quarterly Journal of Economics* 118(4), 1279–1333.
+- Bara, M. (2025). [Moravec's paradox and Restrepo's model: limits of AGI automation in growth](https://arxiv.org/html/2509.24466v1). arXiv 2509.24466.
+- Davidson, T. (2021). Could advanced AI drive explosive economic growth? Open Philanthropy report.
+- Erdil, E. and Besiroglu, T. (2023). Explosive growth from AI automation: a review of the arguments. Epoch AI working paper.
+- Epoch AI (2025). [GATE: an integrated assessment model for AI automation](https://arxiv.org/html/2503.04941v2). arXiv 2503.04941.
+- Farboodi, M., Koh, A. J. and Xia, A. (2026). [Data-driven automation](https://www.nber.org/papers/w35320). NBER Working Paper 35320.
+- Fornaro, L. and Wolf, M. (2026). [Macroeconomic policies for AI](https://econ-papers.upf.edu/papers/1943.pdf). UPF Economics Working Paper 1943.
+- Gries, T. and Naudé, W. (2018). [Artificial intelligence, jobs, inequality and productivity: does aggregate demand matter?](https://www.iza.org/publications/dp/12005) IZA Discussion Paper 12005.
+- Hémous, D. and Olsen, M. (2022). The rise of the machines: automation, horizontal innovation, and income inequality. *American Economic Journal: Macroeconomics* 14(1), 179–223.
+- Jones, C. I. (1995). R&D-based models of economic growth. *Journal of Political Economy* 103(4), 759–784.
+- Jones, C. I. (2026). [AI and our economic future](https://www.nber.org/papers/w34779). *Journal of Economic Perspectives* 40(3), 3–22.
+- Jones, C. I. and Tonetti, C. (2026). [Past automation and future A.I.: how weak links tame the growth explosion](https://web.stanford.edu/~chadj/JonesTonetti_Automation.pdf). Working paper, Stanford GSB.
+- Korinek, A. and Suh, D. (2024). [Scenarios for the transition to AGI](https://www.nber.org/papers/w32255). NBER Working Paper 32255.
+- Moll, B., Rachel, L. and Restrepo, P. (2022). [Uneven growth: automation's impact on income and wealth inequality](https://nber.org/papers/w28440). *Econometrica* 90(6), 2645–2683.
+- Restrepo, P. (2025). [We won't be missed: work and growth in the AGI world](https://www.nber.org/papers/w34423). NBER Working Paper 34423; in Agrawal, Brynjolfsson and Korinek (eds.), *The Economics of Transformative AI*.
+- Rungcharoenkitkul, P. (2026). [Transformative AI and demand bottlenecks](https://www.bis.org/publications/working-paper-1381-transformative-ai-and-demand-bottlenecks.pdf). BIS Working Paper 1381.
+- Trammell, P. and Korinek, A. (2023). [Economic growth under transformative AI](https://www.nber.org/papers/w31815). NBER Working Paper 31815.
+- Zeira, J. (1998). Workers, machines, and economic growth. *Quarterly Journal of Economics* 113(4), 1091–1117.
